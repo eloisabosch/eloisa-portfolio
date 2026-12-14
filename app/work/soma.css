@@ -161,3 +161,5 @@
   .soma-credits h2,.soma-credits dl,.soma-credits .soma-cap{grid-column:1/-1}
   .book-modal-in{width:92vw}
 }
+/* Fila de tres: misma proporción para que alineen */
+.soma-grid.three img,.soma-grid.three .soma-missing{aspect-ratio:3/2;object-fit:cover}
