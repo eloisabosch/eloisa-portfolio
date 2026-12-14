@@ -12,6 +12,10 @@ export const ui = {
     next: "Next project", index: "All projects", prev: "Previous image", nextImg: "Next image",
     thanks: "Thank you — I'll answer you soon.", invalidEmail: "Please enter a valid email.",
     copyright: "Copyright", websiteBy: "Website by", resume: "Resume", dragHint: "Drag or scroll",
+    before: "Before", after: "After", seePages: "See pages", flip: "Flip", unfold: "Unfold", fold: "Fold",
+    prevPage: "Previous page", nextPage: "Next page", page: "Page", turn: "Turning point", station: "Station",
+    openFlip: "Turn the cover", pages: "Pages", credits: "Credits", missing: "Missing file", openSite: "Open website",
+    dragCompare: "Drag to compare before and after",
   },
   es: {
     about: "Sobre mí", projects: "Proyectos", contact: "Contacto", selectedWork: "Trabajos seleccionados", view: "Ver proyecto →",
@@ -20,6 +24,10 @@ export const ui = {
     next: "Siguiente proyecto", index: "Todos los proyectos", prev: "Imagen anterior", nextImg: "Imagen siguiente",
     thanks: "Gracias — te respondo pronto.", invalidEmail: "Ingresá un email válido.",
     copyright: "Copyright", websiteBy: "Sitio por", resume: "CV", dragHint: "Arrastrá o hacé scroll",
+    before: "Antes", after: "Después", seePages: "Ver páginas", flip: "Dar vuelta", unfold: "Desplegar", fold: "Plegar",
+    prevPage: "Página anterior", nextPage: "Página siguiente", page: "Página", turn: "Giro", station: "Estación",
+    openFlip: "Dar vuelta la tapa", pages: "Páginas", credits: "Créditos", missing: "Falta el archivo", openSite: "Abrir la web",
+    dragCompare: "Arrastrá para comparar el antes y el después",
   },
 };
 
@@ -61,6 +69,11 @@ export const esContact = {
 };
 
 export const esProjects = {
+  soma: {
+    category: "Dirección creativa · Diseño de sistemas · Diseño industrial · Paisaje · Editorial · Marca y comunicación",
+    context: "Tesis · Diseño Multidisciplinar, Universidad Torcuato Di Tella",
+    description: "Un sistema para que personas mayores y chicos jueguen, exploren y cultiven juntos: un parque botánico de juegos en Parque Agronomía, huertas en los barrios y un kit para seguir creciendo en casa.",
+  },
   "a-donde-voy-llevo-mi-bandera": {
     category: "Diseño de exposición y experiencia · Ilustración",
     context: "Universidad · Universidad Torcuato Di Tella, para el MUNTREF",

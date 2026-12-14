@@ -1,0 +1,132 @@
+"use client";
+import { useState } from "react";
+import { useContent } from "../Lang";
+import Lightbox from "../Lightbox";
+import { soma } from "../../data/soma";
+import { Img, Loop, Caption, Missing, exists } from "./media";
+import Turns from "./Turns";
+import Plan from "./Plan";
+import Book from "./Book";
+import Cover from "./Cover";
+import Accordion from "./Accordion";
+import "../../app/work/soma.css";
+
+// Cuerpo del caso SOMA: secciones numeradas (data/soma.js) con sus piezas y visores.
+// Usa la tipografía, los colores y la grilla del resto del portfolio.
+
+const useT = () => {
+  const { lang, ui } = useContent();
+  return { t: (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o), ui };
+};
+
+export function SomaHero({ title }) {
+  const { ui } = useT();
+  const { video, poster } = soma.hero;
+  return (
+    <div className="case-hero soma-hero">
+      {exists(video) || exists(poster)
+        ? <Loop src={video} poster={poster} alt={title} ratio={16 / 9} priority ui={ui} />
+        : <Missing src={poster} label="hero.mp4 · hero.webp" ratio={16 / 9} ui={ui} />}
+    </div>
+  );
+}
+
+export default function SomaCase() {
+  const { t, ui } = useT();
+  const [zoom, setZoom] = useState(null);
+
+  const block = (b, k) => {
+    switch (b.type) {
+      case "image":
+        return (
+          <figure key={k} className="soma-full">
+            {b.zoom && exists(b.src)
+              ? <button className="soma-zoom" onClick={() => setZoom(b.src)} aria-label={t(b.alt)}><Img src={b.src} alt={t(b.alt)} ratio={b.ratio} ui={ui} /></button>
+              : <Img src={b.src} alt={t(b.alt)} ratio={b.ratio} ui={ui} />}
+            <Caption>{t(b.caption)}</Caption>
+          </figure>
+        );
+      case "pair":
+        return (
+          <figure key={k} className="soma-grid two">
+            {b.items.map((it) => <Img key={it.src} src={it.src} alt={t(it.alt)} ratio={4 / 3} ui={ui} />)}
+            <Caption>{t(b.caption)}</Caption>
+          </figure>
+        );
+      case "row":
+        return (
+          <div key={k} className="soma-grid three">
+            {b.items.map((it) => (
+              <figure key={it.src}><Img src={it.src} alt={t(it.alt)} ratio={4 / 3} ui={ui} /><Caption>{t(it.caption)}</Caption></figure>
+            ))}
+          </div>
+        );
+      case "video":
+        return <figure key={k} className="soma-full"><Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={b.ratio} ui={ui} /></figure>;
+      case "videos":
+        return (
+          <div key={k} className="soma-grid two">
+            {b.items.map((it) => <figure key={it.src}><Loop src={it.src} poster={it.poster} alt={t(it.alt)} ratio={4 / 3} ui={ui} /></figure>)}
+          </div>
+        );
+      case "turns": return <Turns key={k} items={b.items} t={t} ui={ui} />;
+      case "plan": return <Plan key={k} block={b} t={t} ui={ui} />;
+      case "cover": return <Cover key={k} block={b} t={t} ui={ui} />;
+      case "accordion": return <Accordion key={k} block={{ ...b, alt: t(b.alt) }} ui={ui} />;
+      case "book":
+        return (
+          <figure key={k} className="soma-full">
+            <Book pages={b.pages} alt={t(b.alt)} ui={ui} cover={b.cover} />
+            <Caption>{t(b.caption)}</Caption>
+          </figure>
+        );
+      case "web": {
+        const link = /^https?:\/\//.test(b.url);
+        return (
+          <figure key={k} className="soma-full web">
+            <div className="browser">
+              <div className="browser-bar"><span aria-hidden="true">● ● ●</span><span className="browser-url">{b.url.replace(/^https?:\/\//, "")}</span></div>
+              <Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={16 / 10} ui={ui} />
+            </div>
+            <Caption>{link ? <a className="soma-link" href={b.url} target="_blank" rel="noopener noreferrer">{ui.openSite} ↗</a> : b.url}</Caption>
+          </figure>
+        );
+      }
+      case "film":
+        return (
+          <figure key={k} className="soma-full film">
+            {exists(b.src)
+              ? <video className="soma-video" src={b.src} poster={exists(b.poster) ? b.poster : undefined} controls playsInline preload="none" aria-label={t(b.alt)} />
+              : <Missing src={b.src} ratio={16 / 9} ui={ui} />}
+            <Caption>{b.title}</Caption>
+          </figure>
+        );
+      default: return null;
+    }
+  };
+
+  return (
+    <div className="soma">
+      {soma.sections.map((sec) => (
+        <section key={sec.id} className="soma-sec" aria-labelledby={`soma-${sec.id}`}>
+          <header className="soma-head">
+            <span className="soma-label">{sec.n} · {t(sec.label)}</span>
+            <h2 id={`soma-${sec.id}`}>{t(sec.title)}</h2>
+            {sec.body && <p>{t(sec.body)}</p>}
+          </header>
+          {sec.blocks.length > 0 && <div className="soma-blocks">{sec.blocks.map(block)}</div>}
+        </section>
+      ))}
+
+      <section className="soma-credits" aria-label={ui.credits}>
+        <h2>{ui.credits}</h2>
+        <dl>
+          {soma.credits.map((c) => <div key={c.k.en}><dt>{t(c.k)}</dt><dd>{c.v}</dd></div>)}
+        </dl>
+        <p className="soma-cap">{t(soma.note)}</p>
+      </section>
+
+      <Lightbox imgs={zoom ? [zoom] : []} open={zoom ? 0 : null} setOpen={(v) => { if (v === null) setZoom(null); }} title="SOMA" ui={ui} />
+    </div>
+  );
+}

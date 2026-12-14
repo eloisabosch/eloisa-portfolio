@@ -63,6 +63,15 @@ export const contact = {
 // Orden = orden en el carrusel de la home.
 // Campos de la ficha: year, context, category (disciplinas), role, team.
 export const projects = [
+  // SOMA tiene una página propia más larga: sus secciones están en data/soma.js.
+  { slug: "soma", title: "SOMA", caseStudy: "soma", year: "2026",
+    category: "Creative direction · Systems design · Industrial design · Landscape · Editorial · Brand & communication",
+    context: "Thesis · Multidisciplinary Design, Universidad Torcuato Di Tella",
+    team: "Eloísa Bosch, [COMPLETAR nombre] Herran, [COMPLETAR nombre] Moran",
+    role: "[COMPLETAR]",
+    description: "A system for older adults and children to play, explore and grow plants together: a botanical playground in Parque Agronomía, neighbourhood gardens, and a kit to keep growing at home.",
+    mainImage: "/img/soma/hero.webp" },
+
   { slug: "a-donde-voy-llevo-mi-bandera", title: "A dónde voy llevo mi bandera", category: "Exhibition & Experience Design · Illustration", year: "2025",
     context: "University · Universidad Torcuato Di Tella, for MUNTREF", team: "Bosch · Mirazon · Saráchaga",
     role: "Illustration (all illustrations are mine), narrative, concept and 3D modeling",

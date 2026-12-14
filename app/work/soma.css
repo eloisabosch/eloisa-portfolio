@@ -1,0 +1,163 @@
+/* Caso SOMA. Misma tipografía, colores y grilla de 12 columnas que el resto del sitio:
+   los colores de SOMA viven solo dentro de las imágenes. */
+.soma img,.soma video{width:100%;height:auto;display:block;background:#f1efe9}
+.soma-video{width:100%;object-fit:cover}
+.soma-hero{cursor:default}
+.soma-hero .soma-video{max-height:92vh}
+.soma-missing{width:100%;display:flex;align-items:center;justify-content:center;background:#f1efe9;color:var(--mute);font-size:13px;padding:16px;text-align:center}
+.soma-cap{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:10px;line-height:1.4}
+.soma-n{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.soma-link{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);transition:border-color .25s}
+.soma-link:hover{border-color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.case .soma button{cursor:pointer}
+.case .soma .soma-link,.case .soma .turns-line button,.case .soma .book-ctrl button{width:auto}
+.case .soma .soma-link{display:inline-block}
+.case .soma .soma-zoom{cursor:zoom-in}
+
+/* Sección: rótulo chico a la izquierda, título y texto en la columna de lectura */
+.soma-sec{margin-bottom:140px}
+.soma-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:48px}
+.soma-label{grid-column:1/4;font-size:13px;padding-top:.5em}
+.soma-head h2{grid-column:5/12;font-weight:400;font-size:clamp(26px,2.7vw,40px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.soma-head p{grid-column:5/12;font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:62ch;margin-top:8px}
+.soma-blocks{display:grid;gap:56px;grid-template-columns:minmax(0,1fr)}
+.soma-blocks>*,.plan>*,.soma-full,.acc{min-width:0}
+.soma-full{margin:0}
+.soma-grid{display:grid;gap:16px;margin:0;align-items:start}
+.soma-grid.two{grid-template-columns:1fr 1fr}
+.soma-grid.three{grid-template-columns:repeat(3,1fr)}
+.soma-grid figure{margin:0}
+.soma .soma-zoom{display:block;width:100%;cursor:zoom-in}
+
+/* 02 · Línea de giros */
+.turns-line{position:relative;display:flex;justify-content:space-between;margin:0 0 40px;padding-top:4px}
+.turns-line::before{content:"";position:absolute;left:6px;right:6px;top:10px;height:1px;background:var(--line)}
+.soma .turns-line button{position:relative;background:none;border:0;padding:0;font:inherit;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;transition:color .25s}
+.turns-line .dot{width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--mute);transition:background .25s,border-color .25s}
+.turns-line button:hover,.turns-line button.on{color:var(--ink)}
+.turns-line button.on .dot{background:var(--ink);border-color:var(--ink)}
+.turns-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.turns-text{grid-column:1/5}
+.turns-text h3,.turns-stack h3,.plan-card h3{font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.2;margin-bottom:12px}
+.turns-text p,.turns-stack p{font-size:15px;line-height:1.5;max-width:44ch}
+.turns-panel>.ba,.turns-panel>.ba-pair{grid-column:5/13}
+.ba{position:relative;overflow:hidden;background:#f1efe9;user-select:none}
+.ba-img{position:absolute;inset:0}
+.ba-img img,.ba-img .soma-missing{width:100%;height:100%;object-fit:cover}
+.ba-handle{position:absolute;top:0;bottom:0;width:1px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.25);pointer-events:none}
+.ba-tag{position:absolute;bottom:10px;font-size:12px;color:#fff;background:rgba(26,23,20,.55);padding:2px 7px;pointer-events:none}
+.ba-tag.l{left:10px}.ba-tag.r{right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:focus-within{outline:1px solid var(--ink);outline-offset:3px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba-pair figure{margin:0}
+.turns-stack{list-style:none;display:grid;gap:56px}
+.turns-stack .soma-n{display:block;margin-bottom:6px}
+.turns-stack p{margin-bottom:16px}
+
+/* 04 · Planta navegable */
+.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.plan-map{grid-column:1/9;position:relative}
+.plan-side{grid-column:9/13}
+.soma .plan-pt{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s,color .2s}
+.soma .plan-pt:hover,.soma .plan-pt.on{background:var(--ink);color:var(--bg)}
+.plan-card{margin:0}
+.plan-card h3{margin-top:14px;margin-bottom:6px}
+.plan-card p{font-size:15px;line-height:1.5}
+.plan-card .soma-n{margin-right:6px}
+
+/* Galería deslizable (celular) */
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 82%;scroll-snap-align:center;margin:0}
+
+/* 05 · Tapa que se da vuelta */
+.cover-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;margin:0}
+.soma .flip{grid-column:3/7;display:block;width:100%;background:none;border:0;padding:0;perspective:1600px;cursor:pointer}
+.flip-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px var(--line)}
+.flip-face img{height:100%;object-fit:cover}
+.flip-face.back{transform:rotateY(180deg)}
+.flip.fade .flip-in{transition:none;transform:none}
+.flip.fade .flip-face{transition:opacity .4s;transform:none}
+.flip.fade .flip-face.back{opacity:0}
+.flip.fade.on .flip-face.back{opacity:1}.flip.fade.on .flip-face.front{opacity:0}
+.cover-side{grid-column:8/13;display:grid;gap:8px;justify-items:start}
+
+/* Visor de páginas */
+.book{display:grid;gap:14px;justify-items:center}
+.book-stage{width:min(100%,calc(78vh * var(--r, 1.41)))}
+.book-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:2400px;outline-offset:6px;background:none}
+.book-page,.book-face{position:relative;overflow:hidden}
+.book-page img,.book-face img,.book-page .soma-missing,.book-face .soma-missing{width:100%;height:100%;object-fit:cover}
+.book-page.l{grid-column:1}.book-page.r{grid-column:2}
+.book-blank{width:100%;height:100%}
+.book-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:2}
+.book-leaf.r{left:50%;transform-origin:left center;animation:turnNext .65s cubic-bezier(.45,.05,.35,1) forwards}
+.book-leaf.l{left:0;transform-origin:right center;animation:turnPrev .65s cubic-bezier(.45,.05,.35,1) forwards}
+.book-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.book-face.back{transform:rotateY(180deg)}
+@keyframes turnNext{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes turnPrev{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.book-stage.fade{animation:bookFade .25s ease}
+@keyframes bookFade{from{opacity:.25}to{opacity:1}}
+.book-ctrl{display:flex;justify-content:center;align-items:center;gap:28px;font-size:13px;font-variant-numeric:tabular-nums}
+.soma .book-ctrl button{background:none;border:0;font:inherit;font-size:18px;color:var(--ink);padding:4px 10px}
+.soma .book-ctrl button:disabled{color:var(--line);cursor:default}
+.book-swipe>figure{flex-basis:78%}
+.book-swipe img{height:100%;object-fit:cover}
+
+/* Catálogo en pantalla completa: el visor sobre el fondo negro del lightbox */
+.book-modal{flex-direction:column;padding:64px 4vw 32px}
+.book-modal-in{width:min(92vw,calc((100vh - 140px) * 1.41))}
+.book-modal .book-stage{width:min(100%,calc((100vh - 150px) * var(--r, 1.41)))}
+.book-modal .book-ctrl,.book-modal .book-ctrl button{color:#fff}
+.book-modal .book-ctrl button:disabled{color:rgba(255,255,255,.25)}
+.book-modal .lb-close{position:absolute}
+
+/* Mapa acordeón */
+.acc{margin:0}
+.acc-row{display:flex;justify-content:center;perspective:2000px;overflow-x:auto;padding-bottom:4px}
+.acc-panel{flex:0 0 auto;height:min(62vh,640px);box-shadow:0 0 0 .5px var(--line)}
+.acc-panel img{height:100%;width:auto;object-fit:contain}
+.acc-row.open .acc-panel{transform-origin:left center;animation:unfold .5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+.acc-row.open.fade .acc-panel{animation-name:bookFade}
+@keyframes unfold{from{transform:rotateY(-80deg);opacity:0}to{transform:none;opacity:1}}
+.acc-ctrl{display:flex;justify-content:center;gap:28px;margin-top:16px}
+
+/* Navegador simple para la grabación de la web */
+.browser{border:1px solid var(--line)}
+.browser-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.browser-bar>span:first-child{letter-spacing:2px;font-size:8px}
+.browser-url{text-align:center}
+.film .soma-video{aspect-ratio:16/9;background:#000}
+
+/* Créditos */
+.soma-credits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:32px;margin-bottom:120px}
+.soma-credits h2{grid-column:1/4;font-weight:500;font-size:13px}
+.soma-credits dl{grid-column:5/12;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px 24px;font-size:13px;line-height:1.4}
+.soma-credits dt{color:var(--mute);margin-bottom:4px}
+.soma-credits .soma-cap{grid-column:5/12;margin-top:8px}
+
+@media(prefers-reduced-motion:reduce){
+  .flip-in,.book-leaf,.acc-row.open .acc-panel{transition:none!important;animation-duration:.01ms!important}
+}
+
+@media(max-width:760px){
+  .soma-sec{margin-bottom:88px}
+  .soma-head{grid-template-columns:1fr;margin-bottom:32px}
+  .soma-label,.soma-head h2,.soma-head p{grid-column:1/-1}
+  .soma-blocks{gap:40px}
+  .soma-grid.two{grid-template-columns:1fr}
+  .soma-grid.three{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .plan-map,.plan-side{grid-column:1/-1}
+  .cover-wrap{grid-template-columns:1fr}
+  .soma .flip{grid-column:1/-1;width:72%;justify-self:center}
+  .cover-side{grid-column:1/-1;justify-items:center;text-align:center}
+  .soma-credits{grid-template-columns:1fr;margin-bottom:72px}
+  .soma-credits h2,.soma-credits dl,.soma-credits .soma-cap{grid-column:1/-1}
+  .book-modal-in{width:92vw}
+}

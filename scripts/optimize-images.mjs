@@ -18,11 +18,5 @@ for (const [p,f] of jobs){
 }
 console.log(jobs.length,'files', (total/1048576).toFixed(1),'MB');
 
-// Guarda el tamaño de cada imagen liviana (para ordenar la galería y evitar saltos al cargar).
-const sizes = {};
-for (const f of fs.readdirSync(out).filter((f) => f.endsWith('.webp')).sort()) {
-  const m = await sharp(path.join(out, f)).metadata();
-  sizes['/img/' + f] = [m.width, m.height];
-}
-fs.writeFileSync('data/imageSizes.json', JSON.stringify(sizes, null, 0).replace(/\],/g, '],\n'));
-console.log('sizes:', Object.keys(sizes).length);
+// Tamaños de imágenes y lista de videos (incluye subcarpetas como img/soma).
+await import('./image-sizes.mjs');

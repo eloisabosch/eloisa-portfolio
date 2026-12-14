@@ -1,6 +1,8 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Footer from "./Footer";
+import Lightbox from "./Lightbox";
+import SomaCase, { SomaHero } from "./soma/SomaCase";
 import { CurtainLink } from "./Shell";
 import { useContent } from "./Lang";
 import sizes from "../data/imageSizes.json";
@@ -20,19 +22,6 @@ export default function WorkView({ slug }) {
   const orient = () => { const t = hero.current; if (t && t.naturalWidth) t.dataset.o = t.naturalHeight > t.naturalWidth ? "p" : "l"; };
   useEffect(orient, [slug]);
 
-  const go = useCallback((d) => setOpen((o) => (o === null ? o : (o + d + imgs.length) % imgs.length)), [imgs.length]);
-  useEffect(() => {
-    if (open === null) return;
-    const k = (e) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    };
-    window.addEventListener("keydown", k);
-    document.documentElement.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; };
-  }, [open, go]);
-
   const facts = [[ui.year, p.year], [ui.context, p.context], [ui.category, p.category], [ui.role, p.role], [ui.team, p.team]].filter(([, v]) => v);
 
   return (
@@ -48,7 +37,7 @@ export default function WorkView({ slug }) {
           <p>{p.description}</p>
         </header>
 
-        {p.mainImage && (
+        {p.caseStudy === "soma" ? <SomaHero title={p.title} /> : p.mainImage && (
           <button className="case-hero" onClick={() => setOpen(0)} aria-label={p.title}>
             <img ref={hero} src={p.mainImage} alt={p.title} fetchPriority="high" onLoad={orient} />
           </button>
@@ -58,6 +47,8 @@ export default function WorkView({ slug }) {
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
 
+        {p.caseStudy === "soma" && <SomaCase />}
+
         {p.longDescription && (
           <section className="case-about">
             <h2>{ui.aboutProject}</h2>
@@ -65,7 +56,7 @@ export default function WorkView({ slug }) {
           </section>
         )}
 
-        {imgs.length > 1 && (
+        {!p.caseStudy && imgs.length > 1 && (
           <div className="case-gal">
             {imgs.slice(1).map((src, n) => {
               const [w, h] = sizes[src] || [4, 5];
@@ -87,15 +78,7 @@ export default function WorkView({ slug }) {
         )}
       </main>
 
-      {open !== null && (
-        <div className="lb" role="dialog" aria-modal="true" aria-label={p.title}>
-          <button className="lb-close" onClick={() => setOpen(null)} autoFocus>{ui.close} [ × ]</button>
-          {imgs.length > 1 && <button className="lb-nav l" onClick={() => go(-1)} aria-label={ui.prev}>‹</button>}
-          <img src={imgs[open]} alt={p.title} onClick={() => go(1)} />
-          {imgs.length > 1 && <button className="lb-nav r" onClick={() => go(1)} aria-label={ui.nextImg}>›</button>}
-          <span className="lb-count">{open + 1} / {imgs.length}</span>
-        </div>
-      )}
+      <Lightbox imgs={imgs} open={open} setOpen={setOpen} title={p.title} ui={ui} />
 
       <Footer />
     </>
