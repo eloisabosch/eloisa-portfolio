@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Img, Missing, exists, size, useMobile } from "./media";
+import { DEV, Img, Missing, exists, size, useMobile } from "./media";
 
 // Línea de giros: 5 puntos sobre una línea. Clic o flechas ← → para elegir un giro.
 // Cada giro muestra su texto y un antes/después que se compara arrastrando.
@@ -18,10 +18,10 @@ export default function Turns({ items, t, ui }) {
             <span className="soma-n">{String(i + 1).padStart(2, "0")}</span>
             <h3>{t(it.title)}</h3>
             <p>{t(it.text)}</p>
-            <div className="ba-pair">
+            {(DEV || exists(it.before) || exists(it.after)) && <div className="ba-pair">
               <figure><Img src={it.before} alt={`${ui.before}: ${t(it.title)}`} ratio={4 / 3} ui={ui} /><figcaption className="soma-cap">{ui.before}</figcaption></figure>
               <figure><Img src={it.after} alt={`${ui.after}: ${t(it.title)}`} ratio={4 / 3} ui={ui} /><figcaption className="soma-cap">{ui.after}</figcaption></figure>
-            </div>
+            </div>}
           </li>
         ))}
       </ol>
@@ -69,6 +69,7 @@ function Compare({ before, after, label, ui }) {
   const s = size(after) || size(before);
   const ratio = s ? s[0] / s[1] : 16 / 10;
   if (!exists(before) && !exists(after)) {
+    if (!DEV) return null;
     return (
       <div className="ba-pair">
         <figure><Missing src={before} ratio={4 / 3} ui={ui} /><figcaption className="soma-cap">{ui.before}</figcaption></figure>

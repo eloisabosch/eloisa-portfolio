@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
-import { Img, Missing, list, size, useMobile, useReducedMotion } from "./media";
+import { DEV, Img, Missing, list, size, useMobile, useReducedMotion } from "./media";
 
 // Mapa acordeón: cerrado muestra la tapa; "Desplegar" lo abre panel por panel.
 // "Dar vuelta" muestra la cara B. En celular, los paneles se deslizan uno por uno.
 export default function Accordion({ block, ui }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(!!block.startOpen);
   const [face, setFace] = useState("a");
   const mobile = useMobile();
   const reduce = useReducedMotion();
@@ -16,6 +16,7 @@ export default function Accordion({ block, ui }) {
   const label = (i) => `${block.alt} ${i + 1}${face === "b" ? " (B)" : ""}`;
 
   if (!A.length) {
+    if (!DEV) return null;
     return (
       <figure className="acc">
         <Missing src={`/img/soma/${block.prefixA}01.webp`} label={`${block.title} · ${block.prefixA}01.webp … / ${block.prefixB}01.webp …`} ratio={16 / 7} ui={ui} />
@@ -51,6 +52,7 @@ export default function Accordion({ block, ui }) {
         ))}
       </div>
       {controls}
+      {block.caption && <figcaption className="soma-cap">{block.caption}</figcaption>}
     </figure>
   );
 }

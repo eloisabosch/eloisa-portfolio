@@ -1,17 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Book from "./Book";
-import { Img, Missing, list, size, useReducedMotion } from "./media";
+import { DEV, Img, Missing, exists, list } from "./media";
 
-// Tapa que se da vuelta (clic o Enter): tapa ↔ contratapa, con giro 3D o fundido.
-// Al lado, "Ver páginas" abre el visor de páginas del catálogo en pantalla completa.
-export default function Cover({ block, t, ui }) {
-  const [flipped, setFlipped] = useState(false);
+// Mockup de una pieza impresa (tapa y contratapa). Si existen sus páginas numeradas
+// (pagesPrefix + 01.webp, 02.webp…), aparece "Ver páginas", que abre el visor en pantalla completa.
+export default function Mockup({ block, t, ui }) {
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
   const btn = useRef(null);
-  const s = size(block.front) || [874, 1240];
-  const pages = list(block.pagesPrefix);
+  const pages = block.pagesPrefix ? list(block.pagesPrefix) : [];
+  const canOpen = pages.length > 0 || (DEV && block.pagesPrefix);
 
   useEffect(() => {
     if (!open) return;
@@ -21,18 +19,14 @@ export default function Cover({ block, t, ui }) {
     return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; btn.current?.focus(); };
   }, [open]);
 
+  if (!exists(block.src) && !DEV) return null;
+
   return (
-    <figure className="cover-wrap">
-      <button className={`flip${flipped ? " on" : ""}${reduce ? " fade" : ""}`} style={{ aspectRatio: s[0] / s[1] }}
-        onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} aria-label={`${ui.openFlip}: ${t(flipped ? block.altBack : block.alt)}`}>
-        <span className="flip-in">
-          <span className="flip-face front"><Img src={block.front} alt="" ratio={s[0] / s[1]} ui={ui} /></span>
-          <span className="flip-face back"><Img src={block.back} alt="" ratio={s[0] / s[1]} ui={ui} /></span>
-        </span>
-      </button>
-      <div className="cover-side">
-        <button className="soma-link" ref={btn} onClick={() => setOpen(true)}>{ui.seePages} →</button>
+    <figure className="soma-full mockup">
+      <Img src={block.src} alt={t(block.alt)} ratio={1.6} ui={ui} />
+      <div className="mockup-cap">
         <figcaption className="soma-cap">{t(block.caption)}</figcaption>
+        {canOpen && <button className="soma-link" ref={btn} onClick={() => setOpen(true)}>{ui.seePages} →</button>}
       </div>
 
       {open && (

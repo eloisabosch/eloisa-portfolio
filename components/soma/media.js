@@ -6,6 +6,10 @@ import sizes from "../../data/imageSizes.json";
 // Un archivo "existe" si figura en data/imageSizes.json (node scripts/image-sizes.mjs).
 
 export const exists = (src) => !!src && src in sizes;
+// En local (npm run dev) los archivos que faltan se ven como recuadro gris con su nombre.
+// En el sitio publicado no se muestran: el lugar queda listo y aparece cuando se suma el archivo.
+export const DEV = process.env.NODE_ENV === "development";
+export const shown = (src) => exists(src) || DEV;
 export const size = (src) => sizes[src] || null;
 export const fileName = (src) => (src || "").split("/").pop();
 // Archivos numerados que existen con ese prefijo, en orden: list("06-mapa-a-")
@@ -35,6 +39,7 @@ export function useMobile() {
 
 // Recuadro gris con el nombre del archivo que falta.
 export function Missing({ src, ratio = 3 / 2, label, ui }) {
+  if (!DEV) return null;
   return (
     <div className="soma-missing" style={{ aspectRatio: ratio }} role="img" aria-label={`${ui?.missing || "Missing file"}: ${fileName(src)}`}>
       <span>{label || fileName(src)}</span>

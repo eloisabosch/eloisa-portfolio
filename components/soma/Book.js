@@ -8,7 +8,7 @@ import { Img, Missing, exists, size, useMobile, useReducedMotion } from "./media
 // En celular: una página por vez, deslizando.
 const TURN = 650; // ms
 
-export default function Book({ pages, alt, ui, cover = true }) {
+export default function Book({ pages, alt, ui, cover = true, start = 0 }) {
   const mobile = useMobile();
   const reduce = useReducedMotion();
   const spreads = useMemo(() => {
@@ -17,7 +17,7 @@ export default function Book({ pages, alt, ui, cover = true }) {
     for (; i < pages.length; i += 2) out.push(i + 1 < pages.length ? [i, i + 1] : [i, null]);
     return out;
   }, [pages.length, cover]);
-  const [s, setS] = useState(0);
+  const [s, setS] = useState(start);
   const [anim, setAnim] = useState(null); // { dir, from, to }
   const timer = useRef(null);
   const first = pages.find(exists);

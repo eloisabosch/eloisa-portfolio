@@ -3,11 +3,11 @@ import { useState } from "react";
 import { useContent } from "../Lang";
 import Lightbox from "../Lightbox";
 import { soma } from "../../data/soma";
-import { Img, Loop, Caption, Missing, exists } from "./media";
+import { DEV, Img, Loop, Caption, Missing, exists, shown } from "./media";
 import Turns from "./Turns";
 import Plan from "./Plan";
 import Book from "./Book";
-import Cover from "./Cover";
+import Mockup from "./Cover";
 import Accordion from "./Accordion";
 import "../../app/work/soma.css";
 
@@ -35,7 +35,12 @@ export default function SomaCase() {
   const { t, ui } = useT();
   const [zoom, setZoom] = useState(null);
 
+  // En el sitio publicado, un bloque sin ninguno de sus archivos no se muestra.
+  const srcs = (b) => [b.src, b.poster, ...(b.items || []).flatMap((i) => [i.src, i.poster])].filter(Boolean);
+  const visible = (b) => DEV || ["turns", "plan", "book", "accordion", "film"].includes(b.type) || srcs(b).some(exists);
+
   const block = (b, k) => {
+    if (!visible(b)) return null;
     switch (b.type) {
       case "image":
         return (
@@ -49,20 +54,36 @@ export default function SomaCase() {
       case "pair":
         return (
           <figure key={k} className="soma-grid two">
-            {b.items.map((it) => <Img key={it.src} src={it.src} alt={t(it.alt)} ratio={4 / 3} ui={ui} />)}
+            {b.items.filter((it) => shown(it.src)).map((it) => <Img key={it.src} src={it.src} alt={t(it.alt)} ratio={b.ratio || 4 / 3} ui={ui} />)}
             <Caption>{t(b.caption)}</Caption>
           </figure>
         );
       case "row":
         return (
           <div key={k} className="soma-grid three">
-            {b.items.map((it) => (
+            {b.items.filter((it) => shown(it.src)).map((it) => (
               <figure key={it.src}><Img src={it.src} alt={t(it.alt)} ratio={4 / 3} ui={ui} /><Caption>{t(it.caption)}</Caption></figure>
             ))}
           </div>
         );
+      case "gallery":
+        return (
+          <figure key={k} className={`soma-gallery c${b.cols || 3}`}>
+            <div className="soma-gallery-grid">
+              {b.items.filter((it) => shown(it.src)).map((it) => (
+                <div key={it.src}>
+                  <button className="soma-zoom" onClick={() => setZoom(it.src)} aria-label={t(it.alt) || t(it.caption) || t(b.caption)}>
+                    <Img src={it.src} alt={t(it.alt) || t(it.caption) || ""} ratio={3 / 2} ui={ui} />
+                  </button>
+                  {it.caption && <p className="soma-cap">{t(it.caption)}</p>}
+                </div>
+              ))}
+            </div>
+            <Caption>{t(b.caption)}</Caption>
+          </figure>
+        );
       case "video":
-        return <figure key={k} className="soma-full"><Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={b.ratio} ui={ui} /></figure>;
+        return <figure key={k} className="soma-full"><Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={b.ratio} ui={ui} /><Caption>{t(b.caption)}</Caption></figure>;
       case "videos":
         return (
           <div key={k} className="soma-grid two">
@@ -71,12 +92,12 @@ export default function SomaCase() {
         );
       case "turns": return <Turns key={k} items={b.items} t={t} ui={ui} />;
       case "plan": return <Plan key={k} block={b} t={t} ui={ui} />;
-      case "cover": return <Cover key={k} block={b} t={t} ui={ui} />;
-      case "accordion": return <Accordion key={k} block={{ ...b, alt: t(b.alt) }} ui={ui} />;
+      case "mockup": return <Mockup key={k} block={b} t={t} ui={ui} />;
+      case "accordion": return <Accordion key={k} block={{ ...b, alt: t(b.alt), caption: t(b.caption) }} ui={ui} />;
       case "book":
         return (
           <figure key={k} className="soma-full">
-            <Book pages={b.pages} alt={t(b.alt)} ui={ui} cover={b.cover} />
+            <Book pages={b.pages} alt={t(b.alt)} ui={ui} cover={b.cover} start={b.start || 0} />
             <Caption>{t(b.caption)}</Caption>
           </figure>
         );
@@ -85,10 +106,10 @@ export default function SomaCase() {
         return (
           <figure key={k} className="soma-full web">
             <div className="browser">
-              <div className="browser-bar"><span aria-hidden="true">● ● ●</span><span className="browser-url">{b.url.replace(/^https?:\/\//, "")}</span></div>
+              <div className="browser-bar"><span aria-hidden="true">● ● ●</span><span className="browser-url">{(b.url || "soma").replace(/^https?:\/\//, "")}</span></div>
               <Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={16 / 10} ui={ui} />
             </div>
-            <Caption>{link ? <a className="soma-link" href={b.url} target="_blank" rel="noopener noreferrer">{ui.openSite} ↗</a> : b.url}</Caption>
+            {link && <Caption><a className="soma-link" href={b.url} target="_blank" rel="noopener noreferrer">{ui.openSite} ↗</a></Caption>}
           </figure>
         );
       }
@@ -121,7 +142,7 @@ export default function SomaCase() {
       <section className="soma-credits" aria-label={ui.credits}>
         <h2>{ui.credits}</h2>
         <dl>
-          {soma.credits.map((c) => <div key={c.k.en}><dt>{t(c.k)}</dt><dd>{c.v}</dd></div>)}
+          {soma.credits.map((c) => <div key={c.k.en}><dt>{t(c.k)}</dt><dd>{t(c.v)}</dd></div>)}
         </dl>
         <p className="soma-cap">{t(soma.note)}</p>
       </section>

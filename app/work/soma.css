@@ -163,3 +163,23 @@
 }
 /* Fila de tres: misma proporción para que alineen */
 .soma-grid.three img,.soma-grid.three .soma-missing{aspect-ratio:3/2;object-fit:cover}
+
+/* Galería de renders y mockups */
+.soma-gallery{margin:0}
+.soma-gallery-grid{display:grid;gap:16px 16px}
+.soma-gallery.c3 .soma-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.soma-gallery.c2 .soma-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.soma-gallery.c3 img{aspect-ratio:3/2;object-fit:cover}
+.soma-gallery .soma-cap{margin-top:8px}
+.soma-gallery>.soma-cap{margin-top:16px}
+.mockup-cap{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+@media(max-width:760px){
+  .soma-gallery.c3 .soma-gallery-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .soma-gallery.c2 .soma-gallery-grid{grid-template-columns:1fr}
+}
+.mockup>img,.mockup>.soma-missing{max-width:1120px;margin:0 auto}
+.mockup .mockup-cap{max-width:1120px;margin:0 auto}
+/* Abierto: los paneles se reparten el ancho y conservan su proporción */
+.acc-row.open{justify-content:center;overflow:visible}
+.acc-row.open .acc-panel{flex:1 1 0;min-width:0;height:auto;max-width:300px}
+.acc-row.open .acc-panel img{width:100%;height:auto}

@@ -70,10 +70,13 @@ export const esContact = {
 
 export const esProjects = {
   soma: {
-    category: "Dirección creativa · Diseño de sistemas · Diseño industrial · Paisaje · Editorial · Marca y comunicación",
-    context: "Tesis · Diseño Multidisciplinar, Universidad Torcuato Di Tella",
+    category: "Dirección creativa · Diseño de sistemas · Diseño industrial · Paisaje · Editorial · Marca y comunicación · Audiovisual",
+    context: "Tesis de grado · Laboratorio de Diseño VIII, Universidad Torcuato Di Tella",
+    role: "Dirección creativa e identidad visual · Diseño editorial e impresos · Diseño de estaciones e industrial · Audiovisual y web",
     description: "Un sistema para que personas mayores y chicos jueguen, exploren y cultiven juntos: un parque botánico de juegos en Parque Agronomía, huertas en los barrios y un kit para seguir creciendo en casa.",
+    longDescription: "SOMA es mi tesis de grado en la Universidad Torcuato Di Tella, desarrollada con Manuela Herrán y Catalina Moran. Es un sistema de juego, exploración y cultivo para que personas mayores y chicos (abuelas, abuelos y nietos) hagan algo juntos en lugar de compartir solo el mismo espacio. Tiene tres partes: Casa SOMA, un parque botánico de juegos en Parque Agronomía; los brotes barriales, huertas donde el vínculo sigue creciendo; y un kit para continuar en casa.\n\nEn el equipo me ocupé de la dirección creativa y la identidad visual, del diseño editorial y las piezas impresas, del diseño de las estaciones y sus mecanismos, y del audiovisual y la web. Trabajar en todas esas escalas me permitió sostener una sola regla en todo el proyecto: cada juego, cada objeto y cada pieza impresa está pensado para dos personas.",
   },
+
   "a-donde-voy-llevo-mi-bandera": {
     category: "Diseño de exposición y experiencia · Ilustración",
     context: "Universidad · Universidad Torcuato Di Tella, para el MUNTREF",

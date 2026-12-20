@@ -47,14 +47,14 @@ export default function WorkView({ slug }) {
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
 
-        {p.caseStudy === "soma" && <SomaCase />}
-
         {p.longDescription && (
           <section className="case-about">
             <h2>{ui.aboutProject}</h2>
             <div>{p.longDescription.split("\n\n").map((t, n) => <p key={n}>{t}</p>)}</div>
           </section>
         )}
+
+        {p.caseStudy === "soma" && <SomaCase />}
 
         {!p.caseStudy && imgs.length > 1 && (
           <div className="case-gal">
