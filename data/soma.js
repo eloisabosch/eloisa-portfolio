@@ -5,12 +5,11 @@
 //
 //  Lugares preparados para piezas que todavía no están. Aparecen solos cuando existe el archivo;
 //  mientras tanto, en el sitio publicado no se ve nada y en local (npm run dev) un recuadro gris:
-//    04-recorrido.mp4 (+ .webp de póster)        video del recorrido en Blender
 //    06-editorial-video.mp4 (+ .webp)            video de la editorial en uso
 //    02-bitacora-proceso-p01.webp, p02…          páginas de la bitácora de proceso ("Ver páginas")
 //    05-catalogo-p01.webp, p02…                  páginas del catálogo industrial
 //    02-g1-antes.webp / 02-g1-despues.webp …     antes y después de los giros 1 a 5
-//    hero.mp4, 03-sistema.mp4, 05-despiece.mp4, 05-lamina-huertas-vinculo.webp,
+//    03-sistema.mp4, 05-despiece.mp4, 05-lamina-huertas-vinculo.webp,
 //    01-mapa-recorrido.webp, 06-web.mp4 (+ url)
 // ============================================================
 
@@ -18,6 +17,7 @@ const S = (name) => `/img/soma/${name}`;
 const pages = (prefix, n) => Array.from({ length: n }, (_, i) => S(`${prefix}${String(i + 1).padStart(2, "0")}.webp`));
 
 export const soma = {
+  // Portada: recorrido por Casa SOMA animado en Blender (loop sin sonido).
   hero: { video: S("hero.mp4"), poster: S("hero.webp") },
 
   sections: [
@@ -110,9 +110,6 @@ export const soma = {
         es: "Casa SOMA es un recorrido continuo, no una colección de juegos. Cada estación convierte un proceso de las plantas en algo que dos personas hacen juntas: guiar una semilla, elegir por dónde va el agua, abrir una flor con su peso. Un camino amarillo las une y la visita termina en la pérgola, donde la dupla retira su kit.",
       },
       blocks: [
-        { type: "video", src: S("04-recorrido.mp4"), poster: S("04-recorrido.webp"), ratio: 16 / 9,
-          alt: { en: "Walkthrough of Casa SOMA, animated in Blender.", es: "Recorrido por Casa SOMA, animado en Blender." },
-          caption: { en: "Walkthrough of Casa SOMA · Blender.", es: "Recorrido por Casa SOMA · Blender." } },
         {
           type: "plan", src: S("04-planta.webp"), ratio: 2264 / 1600,
           alt: { en: "Aerial plan of Casa SOMA with the yellow route and its stations.", es: "Planta aérea de Casa SOMA con el camino amarillo y sus estaciones." },
@@ -202,23 +199,14 @@ export const soma = {
         { type: "mockup", src: S("06-bitacora-mockup.webp"), pagesPrefix: "06-bitacora-p",
           caption: { en: "Growing logbook · Coghlan station.", es: "Bitácora de cultivo · estación Coghlan." },
           alt: { en: "Front and back cover of the growing logbook.", es: "Tapa y contratapa de la bitácora de cultivo." } },
-        { type: "gallery", cols: 2, caption: { en: "Postcards, front and back.", es: "Postales, frente y dorso." },
-          items: pages("06-postal-", 8).map((src, i) => ({ src, alt: { en: `SOMA postcard ${i + 1}`, es: `Postal SOMA ${i + 1}` } })) },
+        { type: "gallery", cols: 3, items: [1, 2, 6].map((n) => ({ src: S(`06-postal-0${n}.webp`), alt: { en: `SOMA postcard`, es: `Postal SOMA` } })) },
+        { type: "gallery", cols: 5, caption: { en: "Postcards, front and back.", es: "Postales, frente y dorso." },
+          items: [5, 7, 8, 3, 4].map((n) => ({ src: S(`06-postal-0${n}.webp`), alt: { en: `SOMA postcard`, es: `Postal SOMA` } })) },
         { type: "web", src: S("06-web.mp4"), poster: S("06-web.webp"), url: "",
           alt: { en: "Screen recording of the SOMA website.", es: "Grabación de la web de SOMA." } },
       ],
     },
 
-    {
-      id: "next", n: "07",
-      label: { en: "What's next", es: "Lo que falta" },
-      title: { en: "What we still need to test.", es: "Lo que todavía tenemos que probar." },
-      body: {
-        en: "SOMA is a thesis, not a built park. The next steps are a working prototype of one Flor de Luz petal, a full mechanical model, and play sessions with real pairs to test the instructions and the role swaps.",
-        es: "SOMA es una tesis, no un parque construido. Los próximos pasos son un prototipo funcional de un pétalo de la Flor de Luz, la maqueta mecánica completa y sesiones de juego con duplas reales para probar las consignas y el intercambio de roles.",
-      },
-      blocks: [],
-    },
   ],
 
   credits: [

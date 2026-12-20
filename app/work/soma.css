@@ -122,8 +122,8 @@
 .acc-row{display:flex;justify-content:center;perspective:2000px;overflow-x:auto;padding-bottom:4px}
 .acc-panel{flex:0 0 auto;height:min(62vh,640px);box-shadow:0 0 0 .5px var(--line)}
 .acc-panel img{height:100%;width:auto;object-fit:contain}
-.acc-row.open .acc-panel{transform-origin:left center;animation:unfold .5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
-.acc-row.open.fade .acc-panel{animation-name:bookFade}
+.acc-row.open.anim .acc-panel{transform-origin:left center;animation:unfold .5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i) * 90ms)}
+.acc-row.open.anim.fade .acc-panel{animation-name:bookFade}
 @keyframes unfold{from{transform:rotateY(-80deg);opacity:0}to{transform:none;opacity:1}}
 .acc-ctrl{display:flex;justify-content:center;gap:28px;margin-top:16px}
 
@@ -183,3 +183,5 @@
 .acc-row.open{justify-content:center;overflow:visible}
 .acc-row.open .acc-panel{flex:1 1 0;min-width:0;height:auto;max-width:300px}
 .acc-row.open .acc-panel img{width:100%;height:auto}
+.soma-gallery.c5 .soma-gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.soma-gallery.c5 .soma-gallery-grid{grid-template-columns:1fr 1fr}}

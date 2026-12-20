@@ -6,6 +6,7 @@ import { DEV, Img, Missing, list, size, useMobile, useReducedMotion } from "./me
 // "Dar vuelta" muestra la cara B. En celular, los paneles se deslizan uno por uno.
 export default function Accordion({ block, ui }) {
   const [open, setOpen] = useState(!!block.startOpen);
+  const [anim, setAnim] = useState(false); // solo se anima cuando la persona lo despliega
   const [face, setFace] = useState("a");
   const mobile = useMobile();
   const reduce = useReducedMotion();
@@ -26,7 +27,7 @@ export default function Accordion({ block, ui }) {
 
   const controls = (
     <div className="acc-ctrl">
-      {!mobile && <button className="soma-link" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? ui.fold : ui.unfold}</button>}
+      {!mobile && <button className="soma-link" onClick={() => { setAnim(true); setOpen((o) => !o); }} aria-expanded={open}>{open ? ui.fold : ui.unfold}</button>}
       {B.length > 0 && <button className="soma-link" onClick={() => setFace((f) => (f === "a" ? "b" : "a"))} aria-pressed={face === "b"}>{ui.flip}</button>}
     </div>
   );
@@ -44,7 +45,7 @@ export default function Accordion({ block, ui }) {
 
   return (
     <figure className="acc">
-      <div className={`acc-row${open ? " open" : ""}${reduce ? " fade" : ""}`} style={{ "--n": open ? panels.length : 1 }}>
+      <div className={`acc-row${open ? " open" : ""}${anim ? " anim" : ""}${reduce ? " fade" : ""}`} style={{ "--n": open ? panels.length : 1 }}>
         {(open ? panels : panels.slice(0, 1)).map((src, i) => (
           <div key={face + src} className="acc-panel" style={{ "--i": i, aspectRatio: ratio }}>
             <Img src={src} alt={label(i)} ratio={ratio} ui={ui} />
