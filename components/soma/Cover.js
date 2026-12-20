@@ -31,10 +31,10 @@ export default function Mockup({ block, t, ui }) {
 
       {open && (
         <div className="lb book-modal" role="dialog" aria-modal="true" aria-label={t(block.caption)}>
-          <button className="lb-close" onClick={() => setOpen(false)} autoFocus>{ui.close} [ × ]</button>
+          <button className="lb-close" onClick={() => setOpen(false)}>{ui.close} [ × ]</button>
           <div className="book-modal-in">
             {pages.length
-              ? <Book pages={pages} alt={t(block.caption)} ui={ui} cover />
+              ? <Book pages={pages} alt={t(block.caption)} ui={ui} cover autoFocus />
               : <Missing src={`/img/soma/${block.pagesPrefix}01.webp`} label={`${block.pagesPrefix}01.webp …`} ratio={2 * 874 / 1240} ui={ui} />}
           </div>
         </div>

@@ -7,7 +7,7 @@
 //  mientras tanto, en el sitio publicado no se ve nada y en local (npm run dev) un recuadro gris:
 //    04-recorrido.mp4 (+ .webp de póster)        video del recorrido en Blender
 //    06-editorial-video.mp4 (+ .webp)            video de la editorial en uso
-//    02-bitacora-proceso-p01.webp, p02…          páginas de la bitácora de proceso
+//    02-bitacora-proceso-p01.webp, p02…          páginas de la bitácora de proceso ("Ver páginas")
 //    05-catalogo-p01.webp, p02…                  páginas del catálogo industrial
 //    02-g1-antes.webp / 02-g1-despues.webp …     antes y después de los giros 1 a 5
 //    hero.mp4, 03-sistema.mp4, 05-despiece.mp4, 05-lamina-huertas-vinculo.webp,
@@ -30,11 +30,6 @@ export const soma = {
         es: "Empezamos recorriendo la zona entre Parque Saavedra y la estación Coghlan, mirando quién usa el espacio público y cómo. Personas mayores y chicos comparten los mismos parques, pero casi nunca la misma actividad. En las plazas que observamos, los adultos se sentaban en el borde a vigilar. El espacio estaba pensado para una generación y la otra solo lo toleraba.",
       },
       blocks: [
-        { type: "pair", ratio: 16 / 9, caption: { en: "Stills from the SOMA film.", es: "Fotogramas del audiovisual de SOMA." },
-          items: [
-            { src: S("01-video-plaza.webp"), alt: { en: "Film still: archive photos of a playground. Text: They share the square. They don't share the game.", es: "Fotograma: fotos de archivo de una plaza. Texto: Comparten la plaza. No comparten el juego." } },
-            { src: S("01-video-coexistir.webp"), alt: { en: "Film still. Text: Coexisting is not meeting.", es: "Fotograma. Texto: Coexistir no es encontrarse." } },
-          ] },
         { type: "image", src: S("01-mapa-recorrido.webp"), ratio: 16 / 9,
           alt: { en: "Map of the route walked between Parque Saavedra and Coghlan station.", es: "Mapa del recorrido entre Parque Saavedra y la estación Coghlan." } },
       ],
@@ -142,13 +137,22 @@ export const soma = {
               line: { en: "Rest, share what you found, take your kit home.", es: "Descansen, compartan lo que encontraron y llévense el kit." } },
           ],
         },
-        { type: "gallery", caption: { en: "Casa SOMA, renders.", es: "Casa SOMA, renders." }, items: [
-          { src: S("04-render-recorrido.webp"), caption: { en: "The yellow path", es: "El camino amarillo" } },
-          { src: S("04-render-huerta-vinculo.webp"), caption: { en: "Huerta Vínculo", es: "Huerta Vínculo" } },
-          { src: S("04-render-entrada-secreta.webp"), caption: { en: "Secret entrance", es: "Entrada secreta" } },
-          { src: S("04-render-pergola.webp"), caption: { en: "Pergola", es: "Pérgola" } },
-          { src: S("04-render-flor-cables.webp") },
-          { src: S("hero.webp"), caption: { en: "Casa SOMA in the park", es: "Casa SOMA en el parque" } },
+        { type: "gallery", caption: { en: "Casa SOMA, renders in Blender.", es: "Casa SOMA, renders en Blender." }, items: [
+          { src: S("04-blender-0005.webp"), caption: { en: "Casa SOMA in Parque Agronomía", es: "Casa SOMA en Parque Agronomía" } },
+          { src: S("04-blender-0062.webp"), caption: { en: "The whole route", es: "El recorrido completo" } },
+          { src: S("04-blender-0001.webp"), caption: { en: "Entrance", es: "Entrada" } },
+          { src: S("04-blender-0030.webp"), caption: { en: "01 · Laberinto de la semilla", es: "01 · Laberinto de la semilla" } },
+          { src: S("04-blender-0035.webp"), caption: { en: "03 · Riego", es: "03 · Riego" } },
+          { src: S("04-blender-0020.webp"), caption: { en: "04 · Canales", es: "04 · Canales" } },
+          { src: S("04-blender-0010.webp"), caption: { en: "05 · Flor de Luz", es: "05 · Flor de Luz" } },
+          { src: S("04-blender-0043.webp"), caption: { en: "05 · Flor de Luz, from above", es: "05 · Flor de Luz, vista superior" } },
+          { src: S("04-blender-0045.webp"), caption: { en: "06 · Huerta Viva", es: "06 · Huerta Viva" } },
+          { src: S("04-blender-0047.webp"), caption: { en: "07 · Polinizador", es: "07 · Polinizador" } },
+          { src: S("04-blender-0014.webp"), caption: { en: "Secret entrance", es: "Entrada secreta" } },
+          { src: S("04-blender-0013.webp"), caption: { en: "Pergola", es: "Pérgola" } },
+          { src: S("04-blender-0050.webp"), caption: { en: "Pergola, resting area", es: "Pérgola, zona de descanso" } },
+          { src: S("04-blender-0061.webp"), caption: { en: "Home kits", es: "Kits para llevar" } },
+          { src: S("04-blender-0060.webp"), caption: { en: "Huerta Vínculo", es: "Huerta Vínculo" } },
         ] },
       ],
     },
@@ -195,11 +199,9 @@ export const soma = {
           alt: { en: "Fanzine Semilla, folded: front and back.", es: "Fanzine Semilla plegado: frente y dorso." } },
         { type: "accordion", prefixA: "06-fanzine-a-", prefixB: "06-fanzine-b-", title: "Fanzine Semilla", startOpen: true,
           alt: { en: "Fanzine Semilla, panel", es: "Fanzine Semilla, panel" } },
-        { type: "mockup", src: S("06-bitacora-mockup.webp"),
+        { type: "mockup", src: S("06-bitacora-mockup.webp"), pagesPrefix: "06-bitacora-p",
           caption: { en: "Growing logbook · Coghlan station.", es: "Bitácora de cultivo · estación Coghlan." },
           alt: { en: "Front and back cover of the growing logbook.", es: "Tapa y contratapa de la bitácora de cultivo." } },
-        { type: "book", pages: pages("06-bitacora-p", 8), cover: true, start: 1,
-          alt: { en: "Growing logbook, page", es: "Bitácora de cultivo, página" } },
         { type: "gallery", cols: 2, caption: { en: "Postcards, front and back.", es: "Postales, frente y dorso." },
           items: pages("06-postal-", 8).map((src, i) => ({ src, alt: { en: `SOMA postcard ${i + 1}`, es: `Postal SOMA ${i + 1}` } })) },
         { type: "web", src: S("06-web.mp4"), poster: S("06-web.webp"), url: "",

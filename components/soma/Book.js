@@ -8,7 +8,7 @@ import { Img, Missing, exists, size, useMobile, useReducedMotion } from "./media
 // En celular: una página por vez, deslizando.
 const TURN = 650; // ms
 
-export default function Book({ pages, alt, ui, cover = true, start = 0 }) {
+export default function Book({ pages, alt, ui, cover = true, start = 0, autoFocus = false }) {
   const mobile = useMobile();
   const reduce = useReducedMotion();
   const spreads = useMemo(() => {
@@ -20,6 +20,8 @@ export default function Book({ pages, alt, ui, cover = true, start = 0 }) {
   const [s, setS] = useState(start);
   const [anim, setAnim] = useState(null); // { dir, from, to }
   const timer = useRef(null);
+  const stage = useRef(null);
+  useEffect(() => { if (autoFocus) stage.current?.focus(); }, [autoFocus]);
   const first = pages.find(exists);
   const sz = size(first) || [1240, 1754];
   const ratio = sz[0] / sz[1];
@@ -69,7 +71,7 @@ export default function Book({ pages, alt, ui, cover = true, start = 0 }) {
 
   return (
     <div className="book" onKeyDown={key}>
-      <div className={`book-stage${anim && !anim.dir ? " fade" : ""}`} style={{ aspectRatio: ratio * 2, "--r": ratio * 2 }} tabIndex={0}
+      <div ref={stage} className={`book-stage${anim && !anim.dir ? " fade" : ""}`} style={{ aspectRatio: ratio * 2, "--r": ratio * 2 }} tabIndex={0}
         role="group" aria-roledescription="book" aria-label={`${alt.replace(/,.*$/, "")} — ← →`}>
         <div className="book-page l">{L !== null && face(L)}</div>
         <div className="book-page r">{R !== null && face(R)}</div>
