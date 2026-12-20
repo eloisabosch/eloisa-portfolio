@@ -194,7 +194,7 @@ export const soma = {
         { type: "mockup", src: S("06-fanzine-mockup.webp"),
           caption: { en: "Fanzine Semilla · a fold-out guide to adopt a seed, look after it and record how it grows.", es: "Fanzine Semilla · una guía plegable para adoptar una semilla, cuidarla y registrar cómo crece." },
           alt: { en: "Fanzine Semilla, folded: front and back.", es: "Fanzine Semilla plegado: frente y dorso." } },
-        { type: "accordion", prefixA: "06-fanzine-a-", prefixB: "06-fanzine-b-", title: "Fanzine Semilla", startOpen: true,
+        { type: "accordion", prefixA: "06-fanzine-a-", prefixB: "06-fanzine-b-", title: "Fanzine Semilla",
           alt: { en: "Fanzine Semilla, panel", es: "Fanzine Semilla, panel" } },
         { type: "mockup", src: S("06-bitacora-mockup.webp"), pagesPrefix: "06-bitacora-p",
           caption: { en: "Growing logbook · Coghlan station.", es: "Bitácora de cultivo · estación Coghlan." },

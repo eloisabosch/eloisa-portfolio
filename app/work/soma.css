@@ -185,3 +185,4 @@
 .acc-row.open .acc-panel img{width:100%;height:auto}
 .soma-gallery.c5 .soma-gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:760px){.soma-gallery.c5 .soma-gallery-grid{grid-template-columns:1fr 1fr}}
+.case .soma .acc-closed{display:block;width:auto;padding:0;border:0;background:none;cursor:pointer}
