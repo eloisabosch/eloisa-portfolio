@@ -63,7 +63,7 @@ export const soma = {
             before: S("02-g5-antes.webp"), after: S("02-g5-despues.webp") },
         ] },
         { type: "mockup", src: S("02-bitacora-proceso-mockup.webp"), pagesPrefix: "02-bitacora-proceso-p",
-          caption: { en: "Process logbook · the record of the whole project.", es: "Bitácora de proceso · el registro de todo el proyecto." },
+          caption: { en: "Process logbook · fieldwork, interviews, design problem and the mechanics of each game.", es: "Bitácora de proceso · trabajo de campo, entrevistas, problema de diseño y la mecánica de cada juego." },
           alt: { en: "Cover of the SOMA process logbook.", es: "Tapa de la bitácora de proceso de SOMA." } },
       ],
     },
