@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Footer from "./Footer";
 import Lightbox from "./Lightbox";
 import SomaCase, { SomaHero } from "./soma/SomaCase";
+import { soma } from "../data/soma";
+import { thx } from "../data/thx";
+const CASES = { soma, thx };
 import { CurtainLink } from "./Shell";
 import { useContent } from "./Lang";
 import sizes from "../data/imageSizes.json";
@@ -37,7 +40,7 @@ export default function WorkView({ slug }) {
           <p>{p.description}</p>
         </header>
 
-        {p.caseStudy === "soma" ? <SomaHero title={p.title} /> : p.mainImage && (
+        {p.caseStudy ? <SomaHero title={p.title} content={CASES[p.caseStudy]} /> : p.mainImage && (
           <button className="case-hero" onClick={() => setOpen(0)} aria-label={p.title}>
             <img ref={hero} src={p.mainImage} alt={p.title} fetchPriority="high" onLoad={orient} />
           </button>
@@ -54,7 +57,7 @@ export default function WorkView({ slug }) {
           </section>
         )}
 
-        {p.caseStudy === "soma" && <SomaCase />}
+        {p.caseStudy && <SomaCase content={CASES[p.caseStudy]} />}
 
         {!p.caseStudy && imgs.length > 1 && (
           <div className="case-gal">

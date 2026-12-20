@@ -81,6 +81,15 @@ export const projects = [
     mainImage: I("ADVYMB9"),
     galleryImages: ["ADVYMB10", "ADVYMB11", "ADVYMB12", "ADVYMB13", "ADVYMB14", "ADVYMB15", "ADVYMB16", "ADVYMB17", "ADVYMB18", "ADVYMB1", "ADVYMB2", "ADVYMB4", "ADVYMB7"].map(I) },
 
+  // THX tiene una página breve propia: sus secciones están en data/thx.js.
+  { slug: "thx", title: "Thx!", caseStudy: "thx", year: "2026",
+    category: "Video editing · Motion design · Display advertising",
+    context: "Project for Thx!",
+    role: "Editing of the dream videos for 70 farmworkers in Ica and Piura · Design and animation of display ads in five formats",
+    description: "Videos and ads for Thx!, a program that connects people who buy grapes with the dreams of the farmworkers who pick them in Peru.",
+    longDescription: "Thx! puts the face of a real farmworker and a QR code on every pack of grapes. Scanning it leads to a short video where that person shares a dream: studying, improving their home, starting a small business. I edited 70 of those videos and designed and animated the display ads that invite shoppers to look for the face and scan it.",
+    mainImage: "/img/thx/thx-hero.webp" },
+
   { slug: "pam", title: "PAM — Public Art Museum", category: "Brand identity · App UX/UI · Responsive web", year: "2026",
     context: "Course project · Google UX Design Certificate, Coursera", role: "Brand identity, UX architecture, design system, app and web UI, animated prototype",
     description: "Identity, app and responsive website for a public museum of contemporary art: discover what’s on, plan the visit and book it in five steps.",

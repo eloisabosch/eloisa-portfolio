@@ -69,6 +69,13 @@ export const esContact = {
 };
 
 export const esProjects = {
+  thx: {
+    category: "Edición de video · Animación · Publicidad display",
+    context: "Proyecto para Thx!",
+    role: "Edición de los videos de los sueños de 70 trabajadoras y trabajadores de Ica y Piura · Diseño y animación de anuncios display en cinco formatos",
+    description: "Videos y anuncios para Thx!, un programa que conecta a quienes compran uvas con los sueños de las personas que las cosechan en Perú.",
+    longDescription: "Thx! pone en cada paquete de uvas la cara de una persona que trabaja en el campo y un código QR. Al escanearlo aparece un video corto en el que esa persona cuenta su sueño: estudiar, mejorar su casa, empezar un pequeño negocio. Edité 70 de esos videos y diseñé y animé los anuncios display que invitan a buscar la cara y escanearla.",
+  },
   soma: {
     category: "Dirección creativa · Diseño de sistemas · Diseño industrial · Paisaje · Editorial · Marca y comunicación · Audiovisual",
     context: "Tesis de grado · Laboratorio de Diseño VIII, Universidad Torcuato Di Tella",

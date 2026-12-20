@@ -19,9 +19,9 @@ const useT = () => {
   return { t: (o) => (o && typeof o === "object" ? o[lang] ?? o.en : o), ui };
 };
 
-export function SomaHero({ title }) {
+export function SomaHero({ title, content = soma }) {
   const { ui } = useT();
-  const { video, poster } = soma.hero;
+  const { video, poster } = content.hero;
   return (
     <div className="case-hero soma-hero">
       {exists(video) || exists(poster)
@@ -31,13 +31,37 @@ export function SomaHero({ title }) {
   );
 }
 
-export default function SomaCase() {
+// Muestra los formatos de una campaña display en su proporción real.
+function AdSet({ b, t, ui }) {
+  const row = (sizes) => (
+    <div className="adset-row" style={{ gridTemplateColumns: sizes.map((s) => `${s.split("x")[0]}fr`).join(" ") }}>
+      {sizes.map((s) => {
+        const [w, h] = s.split("x").map(Number);
+        return (
+          <figure key={s}>
+            <Loop src={`${b.prefix}${s}.mp4`} poster={`${b.prefix}${s}.webp`} alt={`${b.title} · ${s}`} ratio={w / h} ui={ui} />
+            <figcaption className="soma-cap">{s.replace("x", " × ")}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+  return (
+    <div className="adset">
+      <h3>{b.title}</h3>
+      {row(["300x600", "160x600", "300x250"])}
+      {row(["728x90", "320x50"])}
+    </div>
+  );
+}
+
+export default function SomaCase({ content = soma }) {
   const { t, ui } = useT();
   const [zoom, setZoom] = useState(null);
 
   // En el sitio publicado, un bloque sin ninguno de sus archivos no se muestra.
   const srcs = (b) => [b.src, b.poster, ...(b.items || []).flatMap((i) => [i.src, i.poster])].filter(Boolean);
-  const visible = (b) => DEV || ["turns", "plan", "book", "accordion", "film"].includes(b.type) || srcs(b).some(exists);
+  const visible = (b) => DEV || ["turns", "plan", "book", "accordion", "film", "adset"].includes(b.type) || srcs(b).some(exists);
 
   const block = (b, k) => {
     if (!visible(b)) return null;
@@ -90,6 +114,7 @@ export default function SomaCase() {
             {b.items.map((it) => <figure key={it.src}><Loop src={it.src} poster={it.poster} alt={t(it.alt)} ratio={4 / 3} ui={ui} /></figure>)}
           </div>
         );
+      case "adset": return <AdSet key={k} b={b} t={t} ui={ui} />;
       case "turns": return <Turns key={k} items={b.items} t={t} ui={ui} />;
       case "plan": return <Plan key={k} block={b} t={t} ui={ui} />;
       case "mockup": return <Mockup key={k} block={b} t={t} ui={ui} />;
@@ -128,7 +153,7 @@ export default function SomaCase() {
 
   return (
     <div className="soma">
-      {soma.sections.map((sec) => (
+      {content.sections.map((sec) => (
         <section key={sec.id} className="soma-sec" aria-labelledby={`soma-${sec.id}`}>
           <header className="soma-head">
             <span className="soma-label">{sec.n} · {t(sec.label)}</span>
@@ -139,13 +164,13 @@ export default function SomaCase() {
         </section>
       ))}
 
-      <section className="soma-credits" aria-label={ui.credits}>
+      {content.credits && <section className="soma-credits" aria-label={ui.credits}>
         <h2>{ui.credits}</h2>
         <dl>
-          {soma.credits.map((c) => <div key={c.k.en}><dt>{t(c.k)}</dt><dd>{t(c.v)}</dd></div>)}
+          {content.credits.map((c) => <div key={c.k.en}><dt>{t(c.k)}</dt><dd>{t(c.v)}</dd></div>)}
         </dl>
-        <p className="soma-cap">{t(soma.note)}</p>
-      </section>
+        {content.note && <p className="soma-cap">{t(content.note)}</p>}
+      </section>}
 
       <Lightbox imgs={zoom ? [zoom] : []} open={zoom ? 0 : null} setOpen={(v) => { if (v === null) setZoom(null); }} title="SOMA" ui={ui} />
     </div>
