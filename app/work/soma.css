@@ -194,3 +194,20 @@
 .adset-row figure{margin:0}
 .adset-row .soma-video,.adset-row img{background:none}
 @media(max-width:760px){.adset-row{gap:12px}}
+
+/* Carrusel de anuncios (THX) */
+.carousel{margin:0}
+.carousel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
+.carousel-head h3{font-weight:400;font-size:clamp(19px,1.6vw,24px)}
+.carousel-nav{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.carousel-nav .soma-cap{margin:0 10px 0 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.carousel .carousel-nav button{display:grid;place-items:center;padding:0;width:40px;height:40px;border:1px solid var(--ink);background:none;color:inherit;font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.carousel .carousel-nav button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.carousel .carousel-nav button:disabled{opacity:.25;cursor:default}
+.carousel-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 3.25);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.carousel-card{scroll-snap-align:start;min-width:0}
+.carousel-card .soma-cap{margin-top:8px}
+.carousel + .carousel{margin-top:48px}
+@media(max-width:760px){.carousel-track{grid-auto-columns:82%;gap:12px}.carousel-nav button{width:36px;height:36px}}

@@ -83,11 +83,11 @@ export const projects = [
 
   // THX tiene una página breve propia: sus secciones están en data/thx.js.
   { slug: "thx", title: "Thx!", caseStudy: "thx", year: "2026",
-    category: "Video editing · Motion design · Display advertising",
+    category: "Video editing · Motion design · Display advertising · Social ads",
     context: "Project for Thx!",
-    role: "Editing of the dream videos for 70 farmworkers in Ica and Piura · Design and animation of display ads in five formats",
+    role: "Editing of the dream videos for 70 farmworkers in Ica and Piura · Design and animation of display ads in five formats · Strategy, script, copy and design of the Meta Ads carousels",
     description: "Videos and ads for Thx!, a program that connects people who buy grapes with the dreams of the farmworkers who pick them in Peru.",
-    longDescription: "Thx! puts the face of a real farmworker and a QR code on every pack of grapes. Scanning it leads to a short video where that person shares a dream: studying, improving their home, starting a small business. I edited 70 of those videos and designed and animated the display ads that invite shoppers to look for the face and scan it.",
+    longDescription: "Thx! puts the face of a real farmworker and a QR code on every pack of grapes. Scanning it leads to a short video where that person shares a dream: studying, improving their home, starting a small business. I edited 70 of those videos, designed and animated the display ads that invite shoppers to look for the face and scan it, and created the Meta Ads carousels from strategy and script to copy and design.",
     mainImage: "/img/thx/thx-card.webp" }, // tarjeta de la home: anuncio "Behind your grapes is a dream."
 
   { slug: "pam", title: "PAM — Public Art Museum", category: "Brand identity · App UX/UI · Responsive web", year: "2026",

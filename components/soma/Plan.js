@@ -12,8 +12,8 @@ export default function Plan({ block, t, ui }) {
 
   const Card = ({ s, id }) => (
     <article className="plan-card" id={id}>
-      <Img src={s.src} alt={`${s.name}. ${t(s.line)}`} ratio={4 / 3} ui={ui} />
-      <h3><span className="soma-n">{s.n}</span> {s.name}</h3>
+      <Img src={s.src} alt={`${t(s.name)}. ${t(s.line)}`} ratio={4 / 3} ui={ui} />
+      <h3><span className="soma-n">{s.n}</span> {t(s.name)}</h3>
       <p>{t(s.line)}</p>
       {s.note && <p className="soma-cap">{t(s.note)}</p>}
     </article>
@@ -25,7 +25,7 @@ export default function Plan({ block, t, ui }) {
         <Img src={block.src} alt={t(block.alt)} ratio={block.ratio} ui={ui} />
         {!mobile && st.map((s, i) => (
           <button key={i} className={`plan-pt${i === cur ? " on" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }}
-            aria-label={`${ui.station} ${s.n === "—" ? "" : s.n} ${s.name}`.replace("  ", " ")}
+            aria-label={`${ui.station} ${s.n === "—" ? "" : s.n} ${t(s.name)}`.replace("  ", " ")}
             aria-expanded={i === cur} aria-controls="plan-card" onClick={() => setCur(i)}>
             {s.n}
           </button>

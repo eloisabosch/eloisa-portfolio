@@ -1,4 +1,5 @@
 "use client";
+import Carousel from "./Carousel";
 import { useState } from "react";
 import { useContent } from "../Lang";
 import Lightbox from "../Lightbox";
@@ -39,7 +40,7 @@ function AdSet({ b, t, ui }) {
         const [w, h] = s.split("x").map(Number);
         return (
           <figure key={s}>
-            <Loop src={`${b.prefix}${s}.mp4`} poster={`${b.prefix}${s}.webp`} alt={`${b.title} · ${s}`} ratio={w / h} ui={ui} />
+            <Loop src={`${b.prefix}${s}.mp4`} poster={`${b.prefix}${s}.webp`} alt={`${t(b.title)} · ${s}`} ratio={w / h} ui={ui} />
             <figcaption className="soma-cap">{s.replace("x", " × ")}</figcaption>
           </figure>
         );
@@ -48,7 +49,7 @@ function AdSet({ b, t, ui }) {
   );
   return (
     <div className="adset">
-      <h3>{b.title}</h3>
+      <h3>{t(b.title)}</h3>
       {row(["300x600", "160x600", "300x250"])}
       {row(["728x90", "320x50"])}
     </div>
@@ -114,6 +115,7 @@ export default function SomaCase({ content = soma }) {
             {b.items.map((it) => <figure key={it.src}><Loop src={it.src} poster={it.poster} alt={t(it.alt)} ratio={4 / 3} ui={ui} /></figure>)}
           </div>
         );
+      case "carousel": return <Carousel key={k} block={b} t={t} ui={ui} />;
       case "adset": return <AdSet key={k} b={b} t={t} ui={ui} />;
       case "turns": return <Turns key={k} items={b.items} t={t} ui={ui} />;
       case "plan": return <Plan key={k} block={b} t={t} ui={ui} />;
@@ -144,7 +146,7 @@ export default function SomaCase({ content = soma }) {
             {exists(b.src)
               ? <video className="soma-video" src={b.src} poster={exists(b.poster) ? b.poster : undefined} controls playsInline preload="none" aria-label={t(b.alt)} />
               : <Missing src={b.src} ratio={16 / 9} ui={ui} />}
-            <Caption>{b.title}</Caption>
+            <Caption>{t(b.title)}</Caption>
           </figure>
         );
       default: return null;
