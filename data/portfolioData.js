@@ -17,7 +17,7 @@ export const person = {
     "I’m a multidisciplinary designer. I work in branding, build *narratives* and design from the first idea to the final object. I want to keep growing alongside new teams.",
   aboutLong: [
     "I understand design as a strategic and cultural tool to investigate, question and detect tensions, and to turn them into coherent systems with a conceptual foundation.",
-    "I work across graphic, UX/UI and industrial design to build identities, brands and experiences with depth. I’m finishing my degree in Design at Universidad Torcuato Di Tella in Buenos Aires, and spent an Erasmus exchange in Film, Television and Media Studies at Universidad Carlos III de Madrid.",
+    "I work across graphic, UX/UI and industrial design to build identities, brands and experiences with depth. I graduated in Design from Universidad Torcuato Di Tella in Buenos Aires and spent an Erasmus exchange in Film, Television and Media Studies at Universidad Carlos III de Madrid.",
   ],
   portrait: "/images/polaroid.jpg",
   education: [

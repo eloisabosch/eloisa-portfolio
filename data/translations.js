@@ -38,7 +38,7 @@ export const esPerson = {
     "Soy diseñadora integral. Hago branding, construyo *narrativas* y diseño desde la idea hasta el objeto. Quiero seguir creciendo con nuevos equipos.",
   aboutLong: [
     "Entiendo el diseño como una herramienta estratégica y cultural para investigar, cuestionar y detectar tensiones, transformándolas en sistemas coherentes con fundamento conceptual.",
-    "Trabajo desde el diseño gráfico, UX/UI e industrial para construir identidades, marcas y experiencias con profundidad. Estoy terminando la Licenciatura en Diseño en la Universidad Torcuato Di Tella, en Buenos Aires, e hice un intercambio Erasmus en Cine, Televisión y Estudios de Medios en la Universidad Carlos III de Madrid.",
+    "Trabajo desde el diseño gráfico, UX/UI e industrial para construir identidades, marcas y experiencias con profundidad. Soy licenciada en Diseño por la Universidad Torcuato Di Tella, en Buenos Aires, e hice un intercambio Erasmus en Cine, Televisión y Estudios de Medios en la Universidad Carlos III de Madrid.",
   ],
   education: [
     "Universidad Torcuato Di Tella — Licenciatura en Diseño (2023–2026)",
