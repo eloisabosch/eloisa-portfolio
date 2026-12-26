@@ -16,7 +16,8 @@
 .case-hero img{width:100%;height:auto;max-height:92vh;object-fit:cover;background:#f1efe9}
 .case-hero img[data-o=p]{width:auto;max-width:calc(100% - var(--pad) * 2);max-height:88vh;margin:0 var(--pad);object-fit:contain;background:none}
 
-.case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px;margin:20px 0 120px;font-size:13px;line-height:1.4}
+.case-facts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px var(--gut);margin:20px 0 120px;font-size:13px;line-height:1.4}
+.case-facts>*{grid-column:span 2}
 .case-facts dt{color:var(--mute);margin-bottom:4px}
 
 .case-about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:120px}
@@ -47,6 +48,7 @@
   .case-about{grid-template-columns:1fr;margin-bottom:72px}
   .case-about h2,.case-about>div{grid-column:1/-1}
   .case-facts{grid-template-columns:1fr 1fr;margin-bottom:72px}
+  .case-facts>*{grid-column:auto}
   .case-gal{grid-template-columns:1fr;margin-bottom:80px}
   .case-next{grid-template-columns:1fr}
   .case-next img{width:40vw}

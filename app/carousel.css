@@ -12,15 +12,17 @@ body .proj{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom
 .rail.dragging{cursor:grabbing}.rail.dragging .card{pointer-events:none}
 .rail:focus-visible{box-shadow:inset 0 0 0 1px var(--ink)}
 .track{display:flex;width:max-content;will-change:transform;padding-left:var(--pad)}
-.card{flex:0 0 auto;display:block;width:clamp(190px,min(21vw,calc((100svh - 380px) * .8)),330px);margin-right:16px;-webkit-user-drag:none}
-.thumb{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#ece8de}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.thumb .b{opacity:0}
+.card{flex:0 0 auto;display:block;width:clamp(190px,min((100vw - var(--pad) * 2 - var(--gut) * 3) / 4,calc((100svh - 380px) * .8)),440px);margin-right:14px;-webkit-user-drag:none}
+.thumb{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#ece8de}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s ease,transform .9s cubic-bezier(.2,.7,.2,1),opacity .45s ease}
+/* Hover como en el portfolio de Malik: la portada se desenfoca y aparece una segunda imagen chica, centrada */
+.thumb .b{inset:auto;left:50%;top:50%;width:84%;height:auto;aspect-ratio:4/3;border-radius:6px;opacity:0;transform:translate(-50%,-50%) scale(.94)}
 .thumb .ph{position:absolute;inset:0;aspect-ratio:auto}
-.card:hover .b{opacity:1}
-.card:hover .thumb img{transform:scale(1.05)}
+.card:hover .thumb .a{filter:blur(18px);transform:scale(1.08)}
+.card:hover .thumb .b{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .cap{display:flex;flex-direction:column;margin-top:10px;font-size:14px;line-height:1.3}
-.cap .c{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.cap .c{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.card:hover .cap .c,.card:focus-visible .cap .c{color:var(--ink)}
 
 @media(max-width:760px){
   .proj-intro{font-size:27px;margin-top:4px}

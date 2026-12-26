@@ -8,9 +8,9 @@ export default function Contact() {
   return (
     <>
       <main className="page"><div className="contact">
-        <p>{contact.title}</p>
-        <p className="intro">{contact.intro} {person.email}</p>
-        <ContactForm />
+        <h1>{contact.title}</h1>
+        <p className="intro">{contact.intro} <a href={`mailto:${person.email}`}>{person.email}</a></p>
+        <div className="form"><ContactForm /></div>
       </div></main>
       <Footer />
     </>
