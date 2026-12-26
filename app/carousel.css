@@ -2,7 +2,7 @@
 html.lock,html.lock body{height:100%;overflow:hidden;overscroll-behavior:none}
 .home{height:100svh;display:flex;flex-direction:column}
 body .proj{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:0}
-.proj-intro{font-weight:400;font-size:clamp(15px,1.35vw,20px);line-height:1.3;max-width:min(640px,85vw)}
+.proj-intro{font-weight:400;font-size:clamp(27px,3.5vw,52px);line-height:1.08;letter-spacing:-.018em;max-width:min(21em,92vw);margin-top:clamp(8px,4vh,48px)}
 .proj-intro em{font-style:italic}
 .proj-bottom{margin-top:auto;padding-top:60px}
 .proj-label{font-size:13px;margin-bottom:12px}
@@ -12,18 +12,38 @@ body .proj{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom
 .rail.dragging{cursor:grabbing}.rail.dragging .card{pointer-events:none}
 .rail:focus-visible{box-shadow:inset 0 0 0 1px var(--ink)}
 .track{display:flex;width:max-content;will-change:transform;padding-left:var(--pad)}
-.card{flex:0 0 auto;display:block;width:clamp(190px,min(21vw,calc((100svh - 300px) * .8)),330px);margin-right:16px;-webkit-user-drag:none}
-.thumb{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#ece8de}
+.card{flex:0 0 auto;display:block;width:clamp(190px,min(21vw,calc((100svh - 380px) * .8)),330px);margin-right:16px;-webkit-user-drag:none}
+.thumb{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#ece8de}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .thumb .b{opacity:0}
 .thumb .ph{position:absolute;inset:0;aspect-ratio:auto}
 .card:hover .b{opacity:1}
 .card:hover .thumb img{transform:scale(1.05)}
-.cap{display:block;margin-top:10px;font-size:14px;color:var(--mute);transition:color .3s}
-.card:hover .cap,.card:focus-visible .cap{color:var(--ink)}
+.cap{display:flex;flex-direction:column;margin-top:10px;font-size:14px;line-height:1.3}
+.cap .c{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 
 @media(max-width:760px){
-  .proj-intro{font-size:17px}
-  .card{width:min(72vw,calc((100svh - 360px) * .8))}
+  .proj-intro{font-size:27px;margin-top:4px}
+  .card{width:min(72vw,calc((100svh - 460px) * .8))}
 }
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+
+/* Intro de la home (components/Intro.js) */
+.intro{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.intro-word{position:relative;font-size:clamp(64px,15vw,240px);line-height:1;letter-spacing:0;white-space:nowrap;transform-origin:0 0;will-change:transform}
+.intro-ghost{visibility:hidden}
+.intro-l{position:absolute;left:0;top:0;opacity:0;color:transparent;background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text}
+.intro-l.on{opacity:1}
+.intro-l.ink{color:var(--ink);background:none}
+/* la home entra después de la intro */
+.home.pre .proj-intro,.home.pre .proj-bottom,.home.pre .footer{opacity:0}
+.home.enter .proj-intro{animation:homeUp .9s cubic-bezier(.2,.8,.2,1) both}
+.home.enter .proj-label{animation:homeUp .9s cubic-bezier(.2,.8,.2,1) .12s both}
+.home.enter .card{animation:homeUp 1s cubic-bezier(.2,.8,.2,1) both}
+.home.enter .card:nth-child(2){animation-delay:.06s}.home.enter .card:nth-child(3){animation-delay:.12s}
+.home.enter .card:nth-child(4){animation-delay:.18s}.home.enter .card:nth-child(5){animation-delay:.24s}
+.home.enter .card:nth-child(n+6){animation-delay:.3s}
+.home.enter .footer{animation:homeFade .8s ease .4s both}
+@keyframes homeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes homeFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.home.enter *{animation:none!important}}

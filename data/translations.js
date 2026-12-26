@@ -35,7 +35,7 @@ export const esPerson = {
   role: "Diseñadora integral",
   availability: "Disponible para posiciones full-time y proyectos freelance.",
   projectsIntro:
-    "Soy diseñadora integral. Hago branding, construyo *narrativas* y diseño desde la idea hasta el objeto. Quiero seguir creciendo con nuevos equipos.",
+    "Soy diseñadora integral: pienso la *idea*, la marca, el objeto y la pantalla como un mismo proyecto.",
   aboutLong: [
     "Entiendo el diseño como una herramienta estratégica y cultural para investigar, cuestionar y detectar tensiones, transformándolas en sistemas coherentes con fundamento conceptual.",
     "Trabajo desde el diseño gráfico, UX/UI e industrial para construir identidades, marcas y experiencias con profundidad. Soy licenciada en Diseño por la Universidad Torcuato Di Tella, en Buenos Aires, e hice un intercambio Erasmus en Cine, Televisión y Estudios de Medios en la Universidad Carlos III de Madrid.",

@@ -1,5 +1,6 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Intro from "../components/Intro";
 import ProjectCarousel from "../components/ProjectCarousel";
 import Footer from "../components/Footer";
 import Rich from "../components/Rich";
@@ -11,6 +12,8 @@ import "./home.css";
 // El texto es person.projectsIntro (portfolioData.js / translations.js).
 export default function Home() {
   const { projects, person, ui } = useContent();
+  // "pre": la intro está tapando la home; "enter": la home aparece; "": quieta (visitas siguientes)
+  const [stage, setStage] = useState("pre");
 
   useEffect(() => {
     document.documentElement.classList.add("lock");
@@ -18,7 +21,8 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home">
+    <div className={`home ${stage}`}>
+      <Intro name={person.name} onDone={(skipped) => setStage(skipped ? "" : "enter")} />
       <main className="page proj">
         <h1 className="proj-intro"><Rich text={person.projectsIntro} /></h1>
         <div className="proj-bottom">

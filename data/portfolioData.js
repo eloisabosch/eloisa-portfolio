@@ -14,7 +14,7 @@ export const person = {
   location: "Buenos Aires, Argentina",
   availability: "Available for full-time positions and freelance projects.",
   projectsIntro:
-    "I’m a multidisciplinary designer. I work in branding, build *narratives* and design from the first idea to the final object. I want to keep growing alongside new teams.",
+    "I’m a multidisciplinary designer: I treat the *idea*, the brand, the object and the screen as one single project.",
   aboutLong: [
     "I understand design as a strategic and cultural tool to investigate, question and detect tensions, and to turn them into coherent systems with a conceptual foundation.",
     "I work across graphic, UX/UI and industrial design to build identities, brands and experiences with depth. I graduated in Design from Universidad Torcuato Di Tella in Buenos Aires and spent an Erasmus exchange in Film, Television and Media Studies at Universidad Carlos III de Madrid.",
@@ -71,7 +71,7 @@ export const projects = [
     role: "Creative direction and visual identity · Editorial and print design · Stations and industrial design · Film and website",
     description: "A system for older adults and children to play, explore and grow plants together: a botanical playground in Parque Agronomía, neighbourhood gardens, and a kit to keep growing at home.",
     longDescription: "SOMA is my undergraduate thesis at Universidad Torcuato Di Tella, developed with Manuela Herrán and Catalina Moran. It is a system of play, exploration and growing for older adults and children (grandparents and grandchildren) to do something together instead of just sharing the same space. It has three parts: Casa SOMA, a botanical playground in Parque Agronomía; neighbourhood gardens where the bond keeps growing; and a kit to carry on at home.\n\nWithin the team I was in charge of creative direction and visual identity, editorial and print design, the design of the stations and their mechanisms, and the film and website. Working across all those scales let me hold one rule throughout the project: every game, object and printed piece is designed for two people.",
-    mainImage: "/img/soma/soma-logo-card.webp" }, // imagen de la tarjeta en la home (la portada del caso es el video)
+    mainImage: "/img/soma/soma-logo-card.webp", hoverImage: "/img/soma/04-blender-0005.webp" }, // imagen de la tarjeta en la home (la portada del caso es el video)
 
   { slug: "a-donde-voy-llevo-mi-bandera", title: "A dónde voy llevo mi bandera", category: "Exhibition & Experience Design · Illustration", year: "2025",
     context: "University · Universidad Torcuato Di Tella, for MUNTREF", team: "Bosch · Mirazon · Saráchaga",
@@ -88,7 +88,7 @@ export const projects = [
     role: "Editing of the dream videos for 70 farmworkers in Ica and Piura · Design and animation of display ads in five formats · Strategy, script, copy and design of the Meta Ads carousels",
     description: "Videos and ads for Thx!, a program that connects people who buy grapes with the dreams of the farmworkers who pick them in Peru.",
     longDescription: "Thx! puts the face of a real farmworker and a QR code on every pack of grapes. Scanning it leads to a short video where that person shares a dream: studying, improving their home, starting a small business. I edited 70 of those videos, designed and animated the display ads that invite shoppers to look for the face and scan it, and created the Meta Ads carousels from strategy and script to copy and design.",
-    mainImage: "/img/thx/thx-card.webp" }, // tarjeta de la home: anuncio "Behind your grapes is a dream."
+    mainImage: "/img/thx/thx-card.webp", hoverImage: "/img/thx/thx-carrusel-a1.webp" }, // tarjeta de la home: anuncio "Behind your grapes is a dream."
 
   { slug: "pam", title: "PAM — Public Art Museum", category: "Brand identity · App UX/UI · Responsive web", year: "2026",
     context: "Course project · Google UX Design Certificate, Coursera", role: "Brand identity, UX architecture, design system, app and web UI, animated prototype",

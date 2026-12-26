@@ -11,7 +11,7 @@ import "./homeGrid.css";
 const SIZES = [72, 96, 120, 150, 190]; // niveles del zoom (+ / −): tamaño en px de cada imagen cuadrada
 
 function Tile({ p, priority }) {
-  const alt = p.galleryImages && p.galleryImages[0];
+  const alt = p.hoverImage || (p.galleryImages && p.galleryImages[0]);
   const sizes = "(max-width: 700px) 120px, 240px";
   return (
     <CurtainLink href={`/work/${p.slug}`} className="tile">
