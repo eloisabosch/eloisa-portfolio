@@ -140,14 +140,6 @@ export default function SomaCase({ content = soma, title = "SOMA" }) {
           </figure>
         );
       }
-      // Video vertical (9:16) con su texto al lado
-      case "reel":
-        return (
-          <figure key={k} className="reel">
-            <Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={9 / 16} ui={ui} />
-            <figcaption><h3>{t(b.title)}</h3><p>{t(b.text)}</p></figcaption>
-          </figure>
-        );
       case "film":
         return (
           <figure key={k} className="soma-full film">

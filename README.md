@@ -16,5 +16,5 @@
 
 ## Caso Arké (/work/arke)
 - Textos ES/EN y piezas: `data/arke.js`. Archivos: `public/img/arke/`. Usa los mismos componentes que SOMA y Thx!.
-- 01 = punto de partida, trabajo para la marca en 2025. 02 a 09 = rebranding propio de 2026 (Figma "Arke"): concepto, dirección, voz, ejecución y piezas.
-- No sumar piezas con fotos marcadas "a reemplazar" en el Figma.
+- Es un caso de estudio, no un manual: 7 secciones, cada una un problema y una decisión. 01 = trabajo de 2025; 02 a 07 = rebranding propio de 2026.
+- Solo piezas aprobadas por Eloísa y que siguen en el Figma "Arke".
