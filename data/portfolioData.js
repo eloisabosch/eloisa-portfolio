@@ -90,6 +90,13 @@ export const projects = [
     longDescription: "Thx! puts the face of a real farmworker and a QR code on every pack of grapes. Scanning it leads to a short video where that person shares a dream: studying, improving their home, starting a small business. I edited 70 of those videos, designed and animated the display ads that invite shoppers to look for the face and scan it, and created the Meta Ads carousels from strategy and script to copy and design.",
     mainImage: "/img/thx/thx-card.webp", hoverImage: "/img/thx/thx-carrusel-a1.webp" }, // tarjeta de la home: anuncio "Behind your grapes is a dream."
 
+  { slug: "arke", title: "Arké", caseStudy: "arke", category: "Rebranding · Art direction · Packaging", year: "2025–2026",
+    context: "Self-initiated concept, 2026 · Client work for the launch, 2025",
+    role: "2026: creative direction and design, made with AI · 2025: packaging, color palette, Kickstarter campaign and social media",
+    description: "A barefoot shoe brand that asks you to take your shoes off first.",
+    longDescription: "Arké makes minimalist barefoot shoes for everyday life. I worked on its launch in 2025 and in 2026 I went back to the brand on my own, with a question: what can a barefoot shoe say beyond health and performance? I kept the logo and the product, and rethought everything around them: the idea, the voice, the identity and every place where the brand meets people.",
+    mainImage: "/img/arke/card.webp", hoverImage: "/img/arke/mockup-subte.webp" }, // tarjeta: post "Go barefoot" entero, sobre su mismo papel
+
   { slug: "pam", title: "PAM — Public Art Museum", category: "Brand identity · App UX/UI · Responsive web", year: "2026",
     context: "Course project · Google UX Design Certificate, Coursera", role: "Brand identity, UX architecture, design system, app and web UI, animated prototype",
     description: "Identity, app and responsive website for a public museum of contemporary art: discover what’s on, plan the visit and book it in five steps.",
@@ -124,13 +131,6 @@ export const projects = [
     longDescription: "Pulse brings together users, organizers and ambassadors of outdoor adventure sports. I created the whole brand (name, logo and visual system), designed the app’s UX/UI and produced the pieces needed for its launch.\n\nThe goal was to make joining an adventure as easy as a tap: bold black and lime visuals, real photography and a clear path from finding an event to signing up. The app was developed and launched on the App Store.",
     mainImage: I("pulse1"),
     galleryImages: ["pulse3", "pulse4", "pulse5"].map(I) },
-
-  { slug: "arke", title: "Arké", caseStudy: "arke", category: "Rebranding · Art direction · Packaging", year: "2025–2026",
-    context: "Self-initiated concept, 2026 · Client work for the launch, 2025",
-    role: "2026: creative direction and design, made with AI · 2025: packaging, color palette, Kickstarter campaign and social media",
-    description: "A barefoot shoe brand that asks you to take your shoes off first.",
-    longDescription: "Arké makes minimalist barefoot shoes for everyday life. I worked on its launch in 2025 and in 2026 I went back to the brand on my own, with a question: what can a barefoot shoe say beyond health and performance? I kept the logo and the product, and rethought everything around them: the idea, the voice, the identity and every place where the brand meets people.",
-    mainImage: "/img/arke/card.webp", hoverImage: "/img/arke/mockup-subte.webp" }, // tarjeta: post "Go barefoot" entero, sobre su mismo papel
 
   { slug: "catalizadores", title: "Catalizadores", category: "Experimental fashion · AI campaign", year: "2026",
     context: "University · VirtualLab, E_02", role: "Concept, art direction, AI image generation and 3D modeling",
