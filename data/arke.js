@@ -11,7 +11,7 @@ const A = (name) => `/img/arke/${name}`;
 const I = (name) => `/img/${name}.webp`;
 
 export const arke = {
-  hero: { video: A("hero.mp4"), poster: A("hero.webp"), ratio: 16 / 10 },
+  hero: { video: A("hero.mp4"), poster: A("hero.webp"), ratio: 4 / 3 }, // GIF "logo-on-photos" de Eloísa, pasado a video
 
   sections: [
     {
