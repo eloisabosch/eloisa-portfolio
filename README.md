@@ -13,3 +13,8 @@
 - Páginas numeradas (`06-mapa-a-01.webp`, `05-catalogo-p01.webp`…): el visor las cuenta solo.
 - Video en loop liviano: `ffmpeg -i in.mp4 -an -vf scale=1600:-2 -c:v libx264 -preset veryfast -crf 28 -movflags +faststart out.mp4`
 - Componentes: `components/soma/` (giros, planta, visor de páginas, tapa, acordeón). Estilos: `app/work/soma.css`.
+
+## Caso Arké (/work/arke)
+- Textos ES/EN y piezas: `data/arke.js`. Archivos: `public/img/arke/`. Usa los mismos componentes que SOMA y Thx!.
+- 2026 = rebranding propio (secciones 01 a 09, desde el Figma "Arke"). 2025 = trabajo para la marca (sección 10).
+- No sumar piezas con fotos marcadas "a reemplazar" en el Figma.

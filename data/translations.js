@@ -127,11 +127,11 @@ export const esProjects = {
     longDescription: "Pulse reúne a usuarios, organizadores y embajadores de deportes de aventura al aire libre. Creé la marca completa (nombre, logo y sistema visual), diseñé el UX/UI de la app y produje las piezas para su lanzamiento.\n\nEl objetivo era que sumarse a una aventura fuera tan fácil como tocar un botón: una gráfica en negro y verde lima, fotografía real y un recorrido claro desde encontrar un evento hasta inscribirse. La app se desarrolló y se lanzó en la App Store.",
   },
   arke: {
-    category: "Packaging · Redes · Campaña",
-    context: "Cliente · Arké, Barcelona",
-    role: "Packaging, paleta de color, campaña de Kickstarter y redes",
-    description: "Packaging, paleta de color, redes y una campaña de Kickstarter para una marca de calzado barefoot de Barcelona.",
-    longDescription: "Arké hace zapatillas barefoot minimalistas para el día a día, pensadas para moverse de forma natural. El nombre y el logo ya estaban definidos; yo me ocupé de todo lo que se construyó a su alrededor.\n\nDiseñé las cajas y el packaging de las zapatillas, definí la paleta de color y llevé el diseño y la estrategia de las redes y de la campaña de Kickstarter, lanzada en julio de 2025, a la que le fue bien.\n\nLa caja lleva un patrón de líneas topográficas que habla del terreno y del movimiento; lo dibujé y armé los troqueles para producción. Para la campaña diseñé las piezas que llevaron frases como “Back to the origin” y “Coming soon” a la fotografía de lanzamiento, entre el bosque y la ciudad.",
+    category: "Rebranding · Dirección de arte · Packaging",
+    context: "Proyecto propio, conceptual, 2026 · Trabajo para la marca en su lanzamiento, 2025",
+    role: "2026: dirección creativa y diseño, hecho con IA · 2025: packaging, paleta de color, campaña de Kickstarter y redes",
+    description: "Una marca de zapatillas barefoot que primero te pide que te las saques.",
+    longDescription: "Arké es la zapatilla de mi hermano: minimalista, barefoot, para todos los días. En 2025 diseñé sus cajas, su paleta y su campaña de Kickstarter. En 2026 volví por mi cuenta para repensar la marca entera. El logo y el producto ya estaban. Yo quería descubrir qué tenía para decir.",
   },
   catalizadores: {
     category: "Moda experimental · Campaña con IA",

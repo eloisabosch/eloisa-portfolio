@@ -125,12 +125,12 @@ export const projects = [
     mainImage: I("pulse1"),
     galleryImages: ["pulse3", "pulse4", "pulse5"].map(I) },
 
-  { slug: "arke", title: "Arké", category: "Packaging · Social media · Campaign", year: "2025",
-    context: "Client · Arké, Barcelona", role: "Packaging, color palette, Kickstarter campaign and social media",
-    description: "Packaging, color palette, social media and a Kickstarter campaign for a barefoot footwear brand from Barcelona.",
-    longDescription: "Arké makes minimalist barefoot shoes for everyday life, designed around natural movement. The name and logo were already defined; I took care of everything built around them.\n\nI designed the shoe boxes and packaging, defined the color palette and led the design and strategy of the brand’s social media and its Kickstarter campaign, launched in July 2025, which did well.\n\nThe box carries a topographic line pattern that speaks of terrain and movement; I drew it and built the dielines for production. For the campaign I designed the pieces that brought lines like “Back to the origin” and “Coming soon” onto the launch photography, moving between forest and city.",
-    mainImage: I("arke1"),
-    galleryImages: ["arke2", "arke-troquel-1", "arke-troquel-2", "arke-patron", "arke-campana-bosque", "arke-campana-ciudad", "arke-campana-calle", "arke-campana-pasto", "arke3", "arke6"].map(I) },
+  { slug: "arke", title: "Arké", caseStudy: "arke", category: "Rebranding · Art direction · Packaging", year: "2025–2026",
+    context: "Self-initiated concept, 2026 · Client work for the launch, 2025",
+    role: "2026: creative direction and design, made with AI · 2025: packaging, color palette, Kickstarter campaign and social media",
+    description: "A barefoot shoe brand that asks you to take your shoes off first.",
+    longDescription: "Arké is my brother’s shoe: minimalist, barefoot, made for everyday life. In 2025 I designed its boxes, its palette and its Kickstarter campaign. In 2026 I went back to it on my own to rethink the whole brand. The logo and the product were already there. I wanted to find out what it had to say.",
+    mainImage: "/img/arke/card.webp", hoverImage: "/img/arke/mockup-subte.webp" }, // tarjeta: post "Go barefoot" entero, sobre su mismo papel
 
   { slug: "catalizadores", title: "Catalizadores", category: "Experimental fashion · AI campaign", year: "2026",
     context: "University · VirtualLab, E_02", role: "Concept, art direction, AI image generation and 3D modeling",

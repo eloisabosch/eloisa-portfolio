@@ -5,7 +5,8 @@ import Lightbox from "./Lightbox";
 import SomaCase, { SomaHero } from "./soma/SomaCase";
 import { soma } from "../data/soma";
 import { thx } from "../data/thx";
-const CASES = { soma, thx };
+import { arke } from "../data/arke";
+const CASES = { soma, thx, arke };
 import { CurtainLink } from "./Shell";
 import { useContent } from "./Lang";
 import sizes from "../data/imageSizes.json";
@@ -57,7 +58,7 @@ export default function WorkView({ slug }) {
           </section>
         )}
 
-        {p.caseStudy && <SomaCase content={CASES[p.caseStudy]} />}
+        {p.caseStudy && <SomaCase content={CASES[p.caseStudy]} title={p.title} />}
 
         {!p.caseStudy && imgs.length > 1 && (
           <div className="case-gal">

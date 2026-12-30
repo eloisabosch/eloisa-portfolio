@@ -22,11 +22,11 @@ const useT = () => {
 
 export function SomaHero({ title, content = soma }) {
   const { ui } = useT();
-  const { video, poster } = content.hero;
+  const { video, poster, ratio = 16 / 9 } = content.hero;
   return (
     <div className="case-hero soma-hero">
       {exists(video) || exists(poster)
-        ? <Loop src={video} poster={poster} alt={title} ratio={16 / 9} priority ui={ui} />
+        ? <Loop src={video} poster={poster} alt={title} ratio={ratio} priority ui={ui} />
         : <Missing src={poster} label="hero.mp4 · hero.webp" ratio={16 / 9} ui={ui} />}
     </div>
   );
@@ -56,7 +56,7 @@ function AdSet({ b, t, ui }) {
   );
 }
 
-export default function SomaCase({ content = soma }) {
+export default function SomaCase({ content = soma, title = "SOMA" }) {
   const { t, ui } = useT();
   const [zoom, setZoom] = useState(null);
 
@@ -93,7 +93,7 @@ export default function SomaCase({ content = soma }) {
         );
       case "gallery":
         return (
-          <figure key={k} className={`soma-gallery c${b.cols || 3}`}>
+          <figure key={k} className={`soma-gallery c${b.cols || 3}${b.fit ? " fit" : ""}`}>
             <div className="soma-gallery-grid">
               {b.items.filter((it) => shown(it.src)).map((it) => (
                 <div key={it.src}>
@@ -140,6 +140,14 @@ export default function SomaCase({ content = soma }) {
           </figure>
         );
       }
+      // Video vertical (9:16) con su texto al lado
+      case "reel":
+        return (
+          <figure key={k} className="reel">
+            <Loop src={b.src} poster={b.poster} alt={t(b.alt)} ratio={9 / 16} ui={ui} />
+            <figcaption><h3>{t(b.title)}</h3><p>{t(b.text)}</p></figcaption>
+          </figure>
+        );
       case "film":
         return (
           <figure key={k} className="soma-full film">
@@ -174,7 +182,7 @@ export default function SomaCase({ content = soma }) {
         {content.note && <p className="soma-cap">{t(content.note)}</p>}
       </section>}
 
-      <Lightbox imgs={zoom ? [zoom] : []} open={zoom ? 0 : null} setOpen={(v) => { if (v === null) setZoom(null); }} title="SOMA" ui={ui} />
+      <Lightbox imgs={zoom ? [zoom] : []} open={zoom ? 0 : null} setOpen={(v) => { if (v === null) setZoom(null); }} title={title} ui={ui} />
     </div>
   );
 }
