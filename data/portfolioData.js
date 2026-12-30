@@ -129,7 +129,7 @@ export const projects = [
     context: "Self-initiated concept, 2026 · Client work for the launch, 2025",
     role: "2026: creative direction and design, made with AI · 2025: packaging, color palette, Kickstarter campaign and social media",
     description: "A barefoot shoe brand that asks you to take your shoes off first.",
-    longDescription: "Arké is my brother’s shoe: minimalist, barefoot, made for everyday life. In 2025 I designed its boxes, its palette and its Kickstarter campaign. In 2026 I went back to it on my own to rethink the whole brand. The logo and the product were already there. I wanted to find out what it had to say.",
+    longDescription: "Arké makes minimalist barefoot shoes for everyday life. I worked on its launch in 2025 and in 2026 I went back to the brand on my own, with a question: what can a barefoot shoe say beyond health and performance? I kept the logo and the product, and rethought everything around them: the idea, the voice, the identity and every place where the brand meets people.",
     mainImage: "/img/arke/card.webp", hoverImage: "/img/arke/mockup-subte.webp" }, // tarjeta: post "Go barefoot" entero, sobre su mismo papel
 
   { slug: "catalizadores", title: "Catalizadores", category: "Experimental fashion · AI campaign", year: "2026",

@@ -1,7 +1,7 @@
 // ============================================================
 //  CASO ARKÉ (/work/arke). Dos etapas:
-//  - 2026: rebranding propio, conceptual (secciones 01 a 09). Sale del Figma "Arke".
-//  - 2025: trabajo para la marca: cajas, troqueles y campaña de Kickstarter (sección 10).
+//  - 01 Punto de partida: trabajo para la marca en 2025.
+//  - 02 a 09: rebranding propio y conceptual de 2026. Sale del Figma "Arke".
 //  Archivos nuevos: public/img/arke/. Los de 2025 siguen en public/img/.
 //  Solo se usan piezas cuyas fotos NO están marcadas "a reemplazar" en el Figma.
 //  Después de agregar archivos: node scripts/image-sizes.mjs
@@ -15,24 +15,43 @@ export const arke = {
 
   sections: [
     {
-      id: "idea", n: "01",
-      label: { en: "The idea", es: "La idea" },
-      title: { en: "A shoe brand that asks you to take your shoes off first.", es: "Una marca de zapatillas que primero te pide que te las saques." },
+      id: "start", n: "01",
+      label: { en: "Starting point · 2025", es: "Punto de partida · 2025" },
+      title: { en: "The launch explained the shoe.", es: "El lanzamiento explicaba la zapatilla." },
       body: {
-        en: "Barefoot shoe brands talk like doctors or like cavemen: they sell a cure, or a return to nature. Neither sounds like the reason people actually take their shoes off, which is that it feels good. That became the idea: feel it, now, with your body. We never say it that way. It shows up as cold tiles, wet grass, a loud song, the warm side of a rock. The slogan does the rest.",
-        es: "Las marcas barefoot hablan como médicos o como cavernícolas: venden una cura o una vuelta a la naturaleza. Ninguna suena a la razón por la que la gente se saca las zapatillas, que es que se siente bien. De ahí salió la idea: sentir, ahora, con el cuerpo. Nunca lo decimos así. Aparece como baldosas frías, pasto mojado, una canción fuerte, el lado tibio de una piedra. El resto lo hace el eslogan: si podés ir descalzo, andá descalzo. Si no podés, usá Arké.",
+        en: "In 2025 I designed Arké’s box, colour palette, social media and Kickstarter campaign. We spoke of nature, movement and origin: topographic lines on the box, a forest, “Back to the origin”. It worked for presenting the product, but it is also the territory where most barefoot brands already are. Looking at it a year later, what was missing was a point of view of its own.",
+        es: "En 2025 diseñé la caja, la paleta de color, las redes y la campaña de Kickstarter de Arké. Hablábamos de naturaleza, movimiento y origen: líneas topográficas en la caja, un bosque, “Back to the origin”. Servía para presentar el producto, pero es también el territorio donde ya está la mayoría de las marcas barefoot. Al mirarlo un año después, lo que faltaba era un punto de vista propio.",
+      },
+      blocks: [
+        { type: "gallery", cols: 2, fit: true, items: [
+          { src: A("lanzamiento-caja.webp"), alt: { en: "Arké shoe box from the 2025 launch.", es: "Caja de Arké del lanzamiento de 2025." } },
+          { src: I("arke-campana-bosque"), alt: { en: "Kickstarter campaign: Back to the origin, over a forest.", es: "Campaña de Kickstarter: Back to the origin, sobre un bosque." } },
+          { src: I("arke-troquel-1"), alt: { en: "Box dieline.", es: "Troquel de la caja." } },
+          { src: I("arke-troquel-2"), alt: { en: "Box dieline, second piece.", es: "Troquel de la caja, segunda pieza." } },
+          { src: I("arke-campana-calle"), alt: { en: "Kickstarter campaign: Designed for your actual life.", es: "Campaña de Kickstarter: Designed for your actual life." } },
+          { src: I("arke-campana-pasto"), alt: { en: "Kickstarter campaign: the logo over a woman in the woods.", es: "Campaña de Kickstarter: el logo sobre una mujer en el bosque." } },
+        ] },
+      ],
+    },
+    {
+      id: "concept", n: "02",
+      label: { en: "Concept", es: "Concepto" },
+      title: { en: "Sell the feeling, not the shoe.", es: "Vender la sensación, no la zapatilla." },
+      body: {
+        en: "So I started again from a simpler question: why do people take their shoes off? Not for their health or to go back to nature. Because it feels good. That changes what the brand sells. The shoe stops being the promise and becomes what lets you keep feeling the ground when you can’t be barefoot. The whole project comes out of that sentence, even if it means a shoe brand asking you to take your shoes off.",
+        es: "Entonces volví a empezar por una pregunta más simple: ¿por qué la gente se saca las zapatillas? No es por salud ni para volver a la naturaleza. Es porque se siente bien. Eso cambia lo que la marca vende. La zapatilla deja de ser la promesa y pasa a ser lo que te permite seguir sintiendo el suelo cuando no podés andar descalzo. Todo el proyecto sale de esa frase, aunque implique que una marca de zapatillas te pida que te las saques.",
       },
       blocks: [
         { type: "image", src: A("eslogan.webp"), alt: { en: "The slogan in white on blue: If you can go barefoot, go barefoot. If you can't, wear Arke.", es: "El eslogan en blanco sobre azul: If you can go barefoot, go barefoot. If you can't, wear Arke." } },
       ],
     },
     {
-      id: "gesture", n: "02",
-      label: { en: "One gesture", es: "Un solo gesto" },
-      title: { en: "A handwritten line that walks onto the photo.", es: "Una frase a mano que camina sobre la foto." },
+      id: "direction", n: "03",
+      label: { en: "Direction", es: "Dirección" },
+      title: { en: "First the ground, then the shoe.", es: "Primero el suelo, después la zapatilla." },
       body: {
-        en: "It starts on the paper and steps onto the picture. It is the only trick in the system, and it is enough to recognise a piece without seeing the logo.",
-        es: "Empieza en el papel y pisa la imagen. Es el único truco del sistema y alcanza para reconocer una pieza sin ver el logo.",
+        en: "I thought of someone who touches things in shops, walks home the long way and doesn’t call themselves an athlete. Someone who likes good objects and hates being sold to. For that person, a list of features is noise. Each piece starts with something they already know, like cold water, warm wood or a loud song, and lets the product arrive afterwards.",
+        es: "Pensé en alguien que toca las cosas en los negocios, vuelve a su casa por el camino largo y no se define como deportista. Alguien a quien le gustan los buenos objetos y no le gusta que le vendan. Para esa persona, una lista de características es ruido. Cada pieza empieza por algo que ya conoce, como el agua fría, la madera tibia o una canción fuerte, y deja que el producto llegue después.",
       },
       blocks: [
         { type: "gallery", cols: 3, fit: true, items: [
@@ -43,47 +62,46 @@ export const arke = {
       ],
     },
     {
-      id: "photos", n: "03",
-      label: { en: "One way of looking", es: "Una sola mirada" },
-      title: { en: "Four treatments, no more.", es: "Cuatro tratamientos, ni uno más." },
+      id: "voice", n: "04",
+      label: { en: "Voice", es: "Voz" },
+      title: { en: "Like a friend who is already outside.", es: "Como un amigo que ya está afuera." },
       body: {
-        en: "I collected photos from many places and they all looked different. Four treatments made them one family: scanner, photocopy, brown photocopy and a palette pulled from the brand colours. I tried a blue one too. It was bad, so it went.",
-        es: "Junté fotos de muchos lados y todas se veían distintas. Cuatro tratamientos las volvieron una familia: escáner, fotocopia, fotocopia marrón y una paleta sacada de los colores de la marca. También probé uno azul. Quedaba feo, así que se fue.",
+        en: "If the brand invites instead of convincing, it can’t talk like an ad. I wrote a voice that suggests and leaves the decision to you: short sentences, one idea each, no promises of a new life. When it has to explain the shoe, it is useful and then it stops.",
+        es: "Si la marca invita en lugar de convencer, no puede hablar como una publicidad. Escribí una voz que sugiere y te deja decidir: frases cortas, una idea por vez, sin promesas de una vida nueva. Cuando tiene que explicar la zapatilla, es útil y ahí termina.",
       },
       blocks: [
-        { type: "gallery", cols: 4, fit: true, items: [
-          { src: A("foto-paleta.webp"), caption: { en: "Arké palette", es: "Paleta Arké" }, alt: { en: "A swimmer coming up for air, in earth and sand tones.", es: "Una nadadora sale a respirar, en tonos tierra y arena." } },
-          { src: A("foto-fotocopia.webp"), caption: { en: "Photocopy", es: "Fotocopia" }, alt: { en: "The same photo as a black and white photocopy.", es: "La misma foto en fotocopia blanco y negro." } },
-          { src: A("foto-fotocopia-marron.webp"), caption: { en: "Brown photocopy", es: "Fotocopia marrón" }, alt: { en: "The same photo as a brown photocopy.", es: "La misma foto en fotocopia marrón." } },
-          { src: A("foto-escaner.webp"), caption: { en: "Scanner", es: "Escáner" }, alt: { en: "The same photo, stretched as if it moved on a scanner.", es: "La misma foto, corrida como si se moviera sobre un escáner." } },
-        ] },
+        { type: "image", src: A("sistema-voz.webp"), alt: { en: "Brand book: write this, not that. Arké's lines next to the clichés they replace.", es: "Libro de marca: escribí esto, no aquello. Las frases de Arké junto a los clichés que reemplazan." } },
       ],
     },
     {
-      id: "system", n: "04",
-      label: { en: "The system", es: "El sistema" },
-      title: { en: "Few parts, one job each.", es: "Pocas piezas, un trabajo cada una." },
+      id: "execution", n: "05",
+      label: { en: "Execution", es: "Ejecución" },
+      title: { en: "You feel it before you read it.", es: "Se siente antes de leerse." },
       body: {
-        en: "Five colours. Two typefaces: Hanken Grotesk to read, Reenie Beanie to feel. One grid, always from the left. And a voice that sounds like a friend who is already outside. It all lives in a 46-page brand book, with a checklist to use before publishing.",
-        es: "Cinco colores. Dos tipografías: Hanken Grotesk para leer, Reenie Beanie para sentir. Una grilla, siempre desde la izquierda. Y una voz que suena a un amigo que ya está afuera. Todo vive en un libro de marca de 46 páginas, con una lista para revisar antes de publicar.",
+        en: "The identity had to work like the idea: physical, close and a little imperfect. That is why the images have grain and texture, the headlines are written by hand and there is always room around them. I gathered the decisions in a 46-page brand book, so that anyone can make a new piece without losing the idea.",
+        es: "La identidad tenía que funcionar como la idea: física, cercana y un poco imperfecta. Por eso las imágenes tienen grano y textura, los títulos están escritos a mano y siempre hay aire alrededor. Reuní las decisiones en un libro de marca de 46 páginas, para que cualquiera pueda hacer una pieza nueva sin perder la idea.",
       },
       blocks: [
+        { type: "gallery", cols: 4, fit: true, items: [
+          { src: A("foto-paleta.webp"), alt: { en: "A swimmer coming up for air, in earth and sand tones.", es: "Una nadadora sale a respirar, en tonos tierra y arena." } },
+          { src: A("foto-fotocopia.webp"), alt: { en: "The same photo as a black and white photocopy.", es: "La misma foto en fotocopia blanco y negro." } },
+          { src: A("foto-fotocopia-marron.webp"), alt: { en: "The same photo as a brown photocopy.", es: "La misma foto en fotocopia marrón." } },
+          { src: A("foto-escaner.webp"), alt: { en: "The same photo, stretched as if it moved on a scanner.", es: "La misma foto, corrida como si se moviera sobre un escáner." } },
+        ] },
         { type: "gallery", cols: 2, fit: true, items: [
           { src: A("sistema-color.webp"), alt: { en: "Brand book: sky blue, earth, sand, paper and ink, with the job of each colour.", es: "Libro de marca: azul cielo, tierra, arena, papel y tinta, con la función de cada color." } },
           { src: A("sistema-tipografia.webp"), alt: { en: "Brand book: Hanken Grotesk for reading and Reenie Beanie for feeling.", es: "Libro de marca: Hanken Grotesk para leer y Reenie Beanie para sentir." } },
-          { src: A("sistema-voz.webp"), alt: { en: "Brand book: write this, not that. Handwritten lines next to the clichés they replace.", es: "Libro de marca: escribí esto, no aquello. Frases a mano junto a los clichés que reemplazan." } },
-          { src: A("sistema-linea.webp"), alt: { en: "Brand book: one continuous blue line drawn around a runner.", es: "Libro de marca: una línea azul continua alrededor de un corredor." } },
         ] },
         { type: "image", src: A("mockup-libro.webp"), alt: { en: "The brand book, open, next to its blue cover.", es: "El libro de marca abierto, junto a su tapa azul." } },
       ],
     },
     {
-      id: "feed", n: "05",
-      label: { en: "Every day", es: "Todos los días" },
-      title: { en: "Mostly sensations. Now and then, a shoe.", es: "Sobre todo sensaciones. Cada tanto, una zapatilla." },
+      id: "feed", n: "06",
+      label: { en: "Social media", es: "Redes" },
+      title: { en: "One shoe every nine posts.", es: "Una zapatilla cada nueve posts." },
       body: {
-        en: "Fifty-seven posts, twenty-eight stories and six reels. Photo, one line, logo in the corner.",
-        es: "Cincuenta y siete posts, veintiocho historias y seis reels. Una foto, una frase y el logo en la esquina.",
+        en: "If the brand is about feeling, the feed can’t be a catalogue. I planned it as a rhythm: out of every nine posts, five are sensations, two are people, one is an invitation and only one is the shoe. With that logic I designed fifty-seven posts, twenty-eight stories and six reels.",
+        es: "Si la marca habla de sentir, el feed no puede ser un catálogo. Lo pensé como un ritmo: de cada nueve posts, cinco son sensaciones, dos son personas, uno es una invitación y uno solo es la zapatilla. Con esa lógica diseñé cincuenta y siete posts, veintiocho historias y seis reels.",
       },
       blocks: [
         { type: "carousel", title: { en: "Posts", es: "Posts" }, ratio: 3 / 4, items: [
@@ -103,12 +121,12 @@ export const arke = {
       ],
     },
     {
-      id: "web", n: "06",
-      label: { en: "The website", es: "La web" },
-      title: { en: "What we took out.", es: "Lo que sacamos." },
+      id: "web", n: "07",
+      label: { en: "Website", es: "Web" },
+      title: { en: "The shop comes after.", es: "La tienda viene después." },
       body: {
-        en: "The product page explains the shoe by what it doesn’t have: the heel, the narrow front, the stiffness, the thickness. It is one of thirteen pages on desktop, with eight screens for the phone, all on the same grid.",
-        es: "La página del producto explica la zapatilla por lo que no tiene: el taco, la punta angosta, la rigidez, el grosor. Es una de trece páginas para computadora, con ocho pantallas para el celular, todas con la misma grilla.",
+        en: "The home page opens by asking you to take them off. The product page follows the same logic: it explains the shoe through what was removed, the heel, the narrow front, the stiffness and the thickness, because what is left is your own foot. Thirteen pages on desktop and eight screens for the phone.",
+        es: "La página de inicio empieza pidiéndote que te las saques. La del producto sigue la misma lógica: explica la zapatilla por lo que se le quitó, el taco, la punta angosta, la rigidez y el grosor, porque lo que queda es tu propio pie. Trece páginas para computadora y ocho pantallas para el celular.",
       },
       blocks: [
         { type: "web", url: "What is in it", src: A("web-what-is-in-it.mp4"), poster: A("web-what-is-in-it.webp"),
@@ -116,12 +134,12 @@ export const arke = {
       ],
     },
     {
-      id: "box", n: "07",
-      label: { en: "The box", es: "La caja" },
-      title: { en: "Try without first.", es: "Primero, probá sin." },
+      id: "box", n: "08",
+      label: { en: "Packaging", es: "Packaging" },
+      title: { en: "A box that asks you to try without.", es: "Una caja que te pide probar sin." },
       body: {
-        en: "The first thing you read with the shoe in your hands asks you to try without it. I designed eight boxes, four hang tags and sewn labels that say left and right in handwriting. These are six of the lids.",
-        es: "Lo primero que leés con la zapatilla en la mano te pide que pruebes sin ella. Diseñé ocho cajas, cuatro etiquetas colgantes y etiquetas cosidas que dicen izquierda y derecha a mano. Estas son seis de las tapas.",
+        en: "The box is where the idea is put to the test: you have the shoe in your hands and the first thing you read is an invitation to feel the floor first. Then you put them on and compare. Opening the box becomes the best demonstration of the product.",
+        es: "La caja es donde la idea se pone a prueba: tenés la zapatilla en la mano y lo primero que leés es una invitación a sentir el piso antes. Después te la ponés y comparás. Abrir la caja pasa a ser la mejor demostración del producto.",
       },
       blocks: [
         { type: "gallery", cols: 2, fit: true, items: [
@@ -129,18 +147,16 @@ export const arke = {
           { src: A("caja-3.webp"), alt: { en: "Lid with bare feet as a brown photocopy.", es: "Tapa con pies descalzos en fotocopia marrón." } },
           { src: A("caja-4.webp"), alt: { en: "Lid with a handwritten letter asking you to take your shoes off before opening.", es: "Tapa con una carta a mano que pide sacarse las zapatillas antes de abrir." } },
           { src: A("caja-2.webp"), alt: { en: "Brown lid with the logo in sand.", es: "Tapa marrón con el logo en arena." } },
-          { src: A("caja-5.webp"), alt: { en: "Lid with photocopied grass and the logo in white.", es: "Tapa con pasto fotocopiado y el logo en blanco." } },
-          { src: A("caja-6.webp"), alt: { en: "Lid with a runner drawn in one blue line: one more block.", es: "Tapa con un corredor dibujado en una línea azul: one more block." } },
         ] },
       ],
     },
     {
-      id: "outside", n: "08",
-      label: { en: "Outside", es: "Afuera" },
-      title: { en: "One idea, one line.", es: "Una idea, una frase." },
+      id: "outside", n: "09",
+      label: { en: "Outside", es: "Calle" },
+      title: { en: "Catch people where they are standing.", es: "Encontrar a la gente donde está parada." },
       body: {
-        en: "Posters that read from across the street. If a poster needs explaining, it becomes a flyer.",
-        es: "Afiches que se leen desde la vereda de enfrente. Si un afiche necesita explicación, pasa a ser un flyer.",
+        en: "On the street the brand has a few seconds and an advantage: whoever is reading is already standing on something. Each poster carries one idea and one line, written for that moment. The flyers take the invitation further, to a walk or to trying the shoe with your eyes closed.",
+        es: "En la calle la marca tiene pocos segundos y una ventaja: quien lee ya está parado sobre algo. Cada afiche lleva una idea y una frase, escrita para ese momento. Los flyers llevan la invitación más lejos, a una caminata o a probarse la zapatilla con los ojos cerrados.",
       },
       blocks: [
         { type: "image", src: A("mockup-subte.webp"), alt: { en: "Blue poster in a tiled metro station: Your stop is a good place to start.", es: "Afiche azul en una estación de subte: Your stop is a good place to start." } },
@@ -151,34 +167,6 @@ export const arke = {
           { src: A("mockup-bolsa.webp"), alt: { en: "Tote bag: nothing in here needs shoes.", es: "Bolsa: nothing in here needs shoes." } },
         ] },
         { type: "image", src: A("mockup-flyers.webp"), alt: { en: "Four flyers in blue, white, sand and brown.", es: "Cuatro flyers en azul, blanco, arena y marrón." } },
-      ],
-    },
-    {
-      id: "ai", n: "09",
-      label: { en: "Working with AI", es: "Trabajar con IA" },
-      title: { en: "I said no a lot.", es: "Dije que no muchas veces." },
-      body: {
-        en: "I brought the brief, the references and the taste. AI brought speed: it edited the photos with my recipe, laid out pieces, built the mockups in 3D and animated the reels. Several directions, a blue photo edit and most of the first copy ended up in the bin, and that is where the project got good.",
-        es: "Yo puse el brief, las referencias y el criterio. La IA puso la velocidad: editó las fotos con mi receta, armó piezas, hizo los mockups en 3D y animó los reels. Varias direcciones, una edición azul y casi todos los primeros textos terminaron en la basura, y ahí fue cuando el proyecto se puso bueno.",
-      },
-      blocks: [],
-    },
-    {
-      id: "launch", n: "10",
-      label: { en: "2025 · The launch", es: "2025 · El lanzamiento" },
-      title: { en: "Where it started: the box and the Kickstarter.", es: "De dónde viene: la caja y el Kickstarter." },
-      body: {
-        en: "Before the rebranding I worked on the brand’s launch. I designed the shoe boxes, defined the colour palette and led the design and strategy of its social media and its Kickstarter campaign, launched in July 2025. The box carries a topographic line pattern that I drew and took to production dielines. For the campaign I brought lines like “Designed for your actual life” onto the launch photography.",
-        es: "Antes del rebranding trabajé en el lanzamiento de la marca. Diseñé las cajas, definí la paleta de color y llevé el diseño y la estrategia de las redes y de la campaña de Kickstarter, lanzada en julio de 2025. La caja lleva un patrón de líneas topográficas que dibujé y pasé a troqueles para producción. Para la campaña llevé frases como “Designed for your actual life” a la fotografía de lanzamiento.",
-      },
-      blocks: [
-        { type: "image", src: I("arke1"), zoom: true, alt: { en: "Arké shoe box from the 2025 launch.", es: "Caja de Arké del lanzamiento de 2025." } },
-        { type: "gallery", cols: 2, fit: true, items: [
-          { src: I("arke-troquel-1"), alt: { en: "Box dieline.", es: "Troquel de la caja." } },
-          { src: I("arke-troquel-2"), alt: { en: "Box dieline, second piece.", es: "Troquel de la caja, segunda pieza." } },
-          { src: I("arke-campana-calle"), alt: { en: "Kickstarter campaign piece on the street.", es: "Pieza de la campaña de Kickstarter en la calle." } },
-          { src: I("arke-campana-pasto"), alt: { en: "Kickstarter campaign piece on the grass.", es: "Pieza de la campaña de Kickstarter en el pasto." } },
-        ] },
       ],
     },
   ],

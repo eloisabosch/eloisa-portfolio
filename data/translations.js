@@ -131,7 +131,7 @@ export const esProjects = {
     context: "Proyecto propio, conceptual, 2026 · Trabajo para la marca en su lanzamiento, 2025",
     role: "2026: dirección creativa y diseño, hecho con IA · 2025: packaging, paleta de color, campaña de Kickstarter y redes",
     description: "Una marca de zapatillas barefoot que primero te pide que te las saques.",
-    longDescription: "Arké es la zapatilla de mi hermano: minimalista, barefoot, para todos los días. En 2025 diseñé sus cajas, su paleta y su campaña de Kickstarter. En 2026 volví por mi cuenta para repensar la marca entera. El logo y el producto ya estaban. Yo quería descubrir qué tenía para decir.",
+    longDescription: "Arké hace zapatillas barefoot minimalistas para todos los días. Trabajé en su lanzamiento en 2025 y en 2026 volví a la marca por mi cuenta, con una pregunta: ¿qué puede decir una zapatilla barefoot más allá de la salud y el rendimiento? Mantuve el logo y el producto, y repensé todo lo que los rodea: la idea, la voz, la identidad y cada lugar donde la marca se cruza con la gente.",
   },
   catalizadores: {
     category: "Moda experimental · Campaña con IA",
